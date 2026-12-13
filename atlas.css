@@ -233,7 +233,7 @@ kbd{display:none}
 #colors .pip{width:23px;height:23px;font-size:13px}
 .modes button{font-size:13px}
 #filters i{display:none}
-.cols,.rowmain{grid-template-columns:minmax(0,1fr) 40px 39px 66px}
+.cols,.rowmain{grid-template-columns:minmax(0,1fr) 40px 39px 70px}
 .summary{flex-wrap:wrap}
 .sorting i{display:none}
 .sorting select{padding:0}
@@ -246,7 +246,7 @@ kbd{display:none}
 nav{font-size:13px;gap:10px}
 h1{font-size:26px}
 .modes button{font-size:12px}
-.cols,.rowmain{grid-template-columns:minmax(0,1fr) 38px 36px 62px}
+.cols,.rowmain{grid-template-columns:minmax(0,1fr) 37px 36px 68px}
 .row .icon{width:26px}
 .cols{padding-right:30px;font-size:11px}
 .eur{font-size:12px}
