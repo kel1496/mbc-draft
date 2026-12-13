@@ -1,0 +1,81 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101c29"><title>Sensibilidad · Draft Atlas MBC</title><link rel="icon" href="../compass.svg"><link rel="stylesheet" href="study.css"></head><body>
+<header><div><a href="index.html"><img width="30" height="30" alt="" src="../compass.svg"> Draft Atlas</a><a href="../">← Buscar cartas</a></div></header>
+<main><nav aria-label="Estudio"><a href="index.html">Decisiones rápidas</a><a href="colores.html">Colores</a><a href="parejas.html">Combinaciones</a><a href="commanders.html">Comandantes</a><a href="arquetipos.html">Arquetipos</a><a href="combos.html">Combos</a><a href="mana.html">Mazos y maná</a><a href="reglas.html">Reglas</a><a href="modelo.html">Sobres</a><a href="sim.html">Simulación</a><a href="sensitivity.html" aria-current="page">Sensibilidad</a><a href="catalog.html">Catálogo</a><a href="audit.html">Auditoría</a><a href="datos.html">Descargas</a></nav><article><p class="eyebrow">MBC · Sensibilidad · 11 / 14</p><h1 id="cambiaria-la-eleccion-si-un-evaluador-puntuara-mas-alto">¿Cambiaría la elección si un evaluador puntuara más alto?</h1>
+<p>La primera fila usa la simulación central de 9216 mesas por política. Las demás usan <strong>1536 mesas emparejadas por política y caso</strong>. Cada letra sola representa el primer color preferido, con libertad para añadir otro. Cada pareja se fuerza desde la primera selección. Se ordenan por la media del núcleo de 36 cartas.</p>
+<div aria-label="Tabla desplazable" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Escenario</th>
+<th>Mejores tres colores</th>
+<th>Mejores tres parejas</th>
+<th style="text-align: right;">1.ª sobre 2.ª pareja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Central</td>
+<td>B 6,701 · G 6,693 · U 6,672</td>
+<td class="text">BG 6,743 · UB 6,728 · UG 6,706</td>
+<td style="text-align: right;">0,015</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>G 6,691 · B 6,690 · U 6,665</td>
+<td class="text">BG 6,734 · UB 6,712 · UG 6,705</td>
+<td style="text-align: right;">0,022 ± 0,014</td>
+</tr>
+<tr>
+<td>WRG +0,25</td>
+<td>G 6,817 · B 6,807 · W 6,781</td>
+<td class="text">BG 6,852 · WG 6,834 · UG 6,824</td>
+<td style="text-align: right;">0,018 ± 0,014</td>
+</tr>
+<tr>
+<td>WRG −0,25</td>
+<td>B 6,586 · G 6,574 · U 6,565</td>
+<td class="text">BG 6,633 · UB 6,626 · UG 6,599</td>
+<td style="text-align: right;">0,006 ± 0,014</td>
+</tr>
+<tr>
+<td>UB +0,25</td>
+<td>B 6,787 · G 6,771 · U 6,767</td>
+<td class="text">BG 6,826 · UB 6,823 · UG 6,796</td>
+<td style="text-align: right;">0,004 ± 0,014</td>
+</tr>
+<tr>
+<td>UB −0,25</td>
+<td>G 6,622 · B 6,605 · W 6,579</td>
+<td class="text">BG 6,659 · WG 6,639 · UG 6,621</td>
+<td style="text-align: right;">0,020 ± 0,014</td>
+</tr>
+<tr>
+<td>WRG +0,25 y UB −0,25</td>
+<td>G 6,755 · B 6,725 · W 6,717</td>
+<td class="text">WG 6,784 · BG 6,776 · RG 6,751</td>
+<td style="text-align: right;">0,008 ± 0,014</td>
+</tr>
+<tr>
+<td>WRG −0,25 y UB +0,25</td>
+<td>B 6,686 · U 6,666 · G 6,653</td>
+<td class="text">UB 6,731 · BG 6,727 · UG 6,689</td>
+<td style="text-align: right;">0,004 ± 0,015</td>
+</tr>
+<tr>
+<td>7 adaptativos</td>
+<td>G 6,682 · W 6,682 · U 6,670</td>
+<td class="text">WG 6,733 · WB 6,713 · WU 6,708</td>
+<td style="text-align: right;">0,020 ± 0,014</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="interpretacion">Interpretación</h2>
+<ul>
+<li><strong>Negro y verde están prácticamente empatados.</strong> Intercambian el primer puesto al reducir la muestra aun sin tocar las notas. Los cuatro cambios de un solo grupo conservan BG en primera posición, aunque al subir UB su ventaja baja a 0,004 ± 0,014. Las desviaciones opuestas de ambos grupos dan el primer puesto a WG o UB, con diferencias compatibles con empate.</li>
+<li><strong>La reacción de la mesa puede cambiar la preferencia.</strong> Con siete rivales adaptativos, WG, WB y WU encabezan la clasificación. BG baja al séptimo puesto y alcanza 36 jugables en el 72,1 % frente al 92,7 % de WG. Si desaparecen los buenos picks negros y siguen pasando cartas blancas, cambiar de segundo color puede aportar más que perseguir la ventaja media inicial.</li>
+</ul>
+<h2 id="como-leer-el-contraste">Cómo leer el contraste</h2>
+<p>Se modifican las notas de biblioteca, pick temprano y comandante de las cartas de los slots monocolor evaluados por un mismo agente, con límites de 0 y 10. WRG agrupa 1.074 cartas y UB agrupa 716. El resto, incluidos los slots especiales, mantiene sus notas. Los ocho jugadores eligen con las notas modificadas y el constructor vuelve a evaluar el mazo con esas mismas notas. Los desplazamientos de un único grupo exploran diferencias relativas de 0,25. Los dos desplazamientos opuestos simultáneos prueban una diferencia de 0,50. Son escenarios hipotéticos, sin estimar que exista ese sesgo.</p>
+<p>El control repite la política central en las primeras cuatro tandas de semillas. El último caso deja intactas las notas y cambia los siete rivales por la política adaptable. El margen ± muestra un intervalo Monte Carlo aproximado del 95 % para la diferencia emparejada, sin corrección por seleccionar los líderes. El CSV conserva los 15 puestos en cada caso, el cambio respecto al control y la proporción con 36 jugables. El corte fijo de 5 puede amplificar cambios pequeños de puntuación en esa proporción.</p>
+<p>Se ejecutaron 184.320 drafts adicionales contando repeticiones, con 1536 mesas independientes compartidas. Semillas 20261213–20261216, NumPy 2.5.5. Para reproducir, ejecuta python -B sim/sensitivity.py desde mbc.</p>
+<div class="next"><a href="sim.html">← Simulación</a><a href="catalog.html">Catálogo →</a></div></article></main>
+<footer><span>Mystery Booster Commander Edition · 13 dic 2026</span><a href="datos.html">Datos y método</a><span>Draft Atlas is unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. © Wizards of the Coast LLC.</span></footer><script src="study.js"></script></body></html>

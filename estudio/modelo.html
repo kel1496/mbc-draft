@@ -1,0 +1,204 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101c29"><title>Sobres · Draft Atlas MBC</title><link rel="icon" href="../compass.svg"><link rel="stylesheet" href="study.css"></head><body>
+<header><div><a href="index.html"><img width="30" height="30" alt="" src="../compass.svg"> Draft Atlas</a><a href="../">← Buscar cartas</a></div></header>
+<main><nav aria-label="Estudio"><a href="index.html">Decisiones rápidas</a><a href="colores.html">Colores</a><a href="parejas.html">Combinaciones</a><a href="commanders.html">Comandantes</a><a href="arquetipos.html">Arquetipos</a><a href="combos.html">Combos</a><a href="mana.html">Mazos y maná</a><a href="reglas.html">Reglas</a><a href="modelo.html" aria-current="page">Sobres</a><a href="sim.html">Simulación</a><a href="sensitivity.html">Sensibilidad</a><a href="catalog.html">Catálogo</a><a href="audit.html">Auditoría</a><a href="datos.html">Descargas</a></nav><article><p class="eyebrow">MBC · Sobres · 09 / 14</p><h1 id="cuanto-puedes-esperar-ver">Cuánto puedes esperar ver</h1>
+<p><strong>Una carta concreta de los grupos de color aparece en torno al 18,3 % de las mesas.</strong> Hay 72 plazas de cada color en la caja y 358 candidatas de ese grupo. Un motor que aproveche intercambios normales tiene mucha más probabilidad de funcionar que uno que espera un nombre concreto.</p>
+<h2 id="como-se-modela-el-sobre">Cómo se modela el sobre</h2>
+<p>La <a href="https://magic.wizards.com/en/news/feature/whats-inside-mystery-booster-commander-edition">composición oficial</a> determina las cantidades por categoría. Los pesos interiores siguen la <a href="https://mtgjson.com/api/v5/MBC.json">reconstrucción de MTGJSON</a> con las 121 playtest oficiales. Son una aproximación. No hay una hoja oficial que permita inferir correlaciones dentro de la caja. Se presupone independencia entre sobres y entre categorías. Se evita repetir una impresión en las tres extracciones de su color.</p>
+<div aria-label="Tabla desplazable" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th style="text-align: right;">Cartas</th>
+<th style="text-align: right;">Probabilidad de un nombre por sobre</th>
+<th style="text-align: right;">Entre tus 3</th>
+<th style="text-align: right;">Entre 24</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un color</td>
+<td style="text-align: right;">358 por color</td>
+<td style="text-align: right;">3/358 ≈ 0,838 %</td>
+<td style="text-align: right;">2,49 %</td>
+<td style="text-align: right;">18,29 %</td>
+</tr>
+<tr>
+<td>Comodín</td>
+<td style="text-align: right;">111</td>
+<td style="text-align: right;">1/111 ≈ 0,901 %</td>
+<td style="text-align: right;">2,68 %</td>
+<td style="text-align: right;">19,52 %</td>
+</tr>
+<tr>
+<td>Comandante reimpreso</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;">1/121 ≈ 0,826 %</td>
+<td style="text-align: right;">2,46 %</td>
+<td style="text-align: right;">18,06 %</td>
+</tr>
+<tr>
+<td>Nuevo comandante</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">1/60 ≈ 1,667 %</td>
+<td style="text-align: right;">4,92 %</td>
+<td style="text-align: right;">33,19 %</td>
+</tr>
+<tr>
+<td>Playtest</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;">1/121 ≈ 0,826 %</td>
+<td style="text-align: right;">2,46 %</td>
+<td style="text-align: right;">18,06 %</td>
+</tr>
+<tr>
+<td>Future Sight · Sol Ring</td>
+<td style="text-align: right;">134 en total</td>
+<td style="text-align: right;">0,822 %</td>
+<td style="text-align: right;">2,45 %</td>
+<td style="text-align: right;">17,98 %</td>
+</tr>
+<tr>
+<td class="text">Future Sight · Gix, solo foil</td>
+<td style="text-align: right;">13 solo foil</td>
+<td style="text-align: right;">0,031 %</td>
+<td style="text-align: right;">0,093 %</td>
+<td style="text-align: right;">0,75 %</td>
+</tr>
+<tr>
+<td class="text">Bellota · Perforator Crocodile</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0,030 %</td>
+<td style="text-align: right;">0,090 %</td>
+<td style="text-align: right;">0,72 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cada nuevo comandante sale normal el 95,25 % y foil el 4,75 % de las veces en su plaza. La compartida usa 43,3 % común o infrecuente Future Sight normal, 2 % foil, 52 % rara o mítica normal y 2,4 % foil. A bellota le asignamos por diferencia 0,3 %, sujeto al redondeo oficial de «menos de 1 %». En la hoja normal de Future Sight, las 55 referencias comunes o infrecuentes pesan 1299 cada una y las otras 66 pesan 1300. En foil los pesos son 385 para cada una de 57 comunes o infrecuentes y 342 para las 77 restantes. Se normaliza cada hoja por separado, se pondera por 95,3 % y 4,4 % y se suman los acabados.</p>
+<p><strong>Contraste.</strong> La variante pondera las comunes de las plazas fijas 1,5 veces, reduce el peso de las míticas de comodín y comandante a 0,65, reserva 0,9 % a bellota y reparte 45 % y 54,1 % por grupos de rareza de los marcos futuros ignorando la restricción de acabado. Es un escenario de estrés por nombre que sobreestima las solo foil. No presupone otra tirada física. Gix pasaría del 0,031 % al 0,70 % por sobre. Las premium no tierra por mesa pasan de 50,0 a 47,0. Por eso las cifras individuales de rarezas especiales son de confianza menor.</p>
+<p>Con probabilidad p por sobre, las copias esperadas en n sobres son np y la probabilidad de ver una o más entre los abiertos es 1 − (1 − p)ⁿ. La hoja frecuencias.csv incorpora estas columnas para las 2.347 impresiones y la alternativa. En el modelo de color ponderado se calcula la inclusión en las tres extracciones sucesivas sin reemplazo, no tres veces la probabilidad inicial.</p>
+<h2 id="abrir-recibir-poder-elegir-y-acabar-eligiendo">Abrir, recibir, poder elegir y acabar eligiendo</h2>
+<p>Apertura modelada para los tres sobres propios y la mesa completa. El resto son frecuencias de 9.216 drafts mixtos en el asiento adaptable. «Pasa» significa que la recibes de otro sobre antes de que dé la vuelta. «Ves» incluye tus aperturas y significa que podrías gastar uno de los dos picks. «Eliges» significa que acaba en tus 60. No sumes aperturas y pases, porque pueden coincidir.</p>
+<div aria-label="Tabla desplazable" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Carta</th>
+<th style="text-align: right;">Abres</th>
+<th style="text-align: right;">Mesa</th>
+<th style="text-align: right;">Pasa</th>
+<th style="text-align: right;">Ves</th>
+<th style="text-align: right;">Eliges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Syr Konrad</td>
+<td style="text-align: right;">2,49 %</td>
+<td style="text-align: right;">18,29 %</td>
+<td style="text-align: right;">0,59 %</td>
+<td style="text-align: right;">3,08 %</td>
+<td style="text-align: right;">2,38 %</td>
+</tr>
+<tr>
+<td>Cultivate</td>
+<td style="text-align: right;">2,49 %</td>
+<td style="text-align: right;">18,29 %</td>
+<td style="text-align: right;">2,78 %</td>
+<td style="text-align: right;">5,00 %</td>
+<td style="text-align: right;">2,72 %</td>
+</tr>
+<tr>
+<td>The Scarab God</td>
+<td style="text-align: right;">2,46 %</td>
+<td style="text-align: right;">18,06 %</td>
+<td style="text-align: right;">0,73 %</td>
+<td style="text-align: right;">3,07 %</td>
+<td style="text-align: right;">2,34 %</td>
+</tr>
+<tr>
+<td>Matoc</td>
+<td style="text-align: right;">4,92 %</td>
+<td style="text-align: right;">33,19 %</td>
+<td style="text-align: right;">3,64 %</td>
+<td style="text-align: right;">8,27 %</td>
+<td style="text-align: right;">3,75 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si aparece Konrad, casi nunca se transmite mucho en esta simulación. No confundas su frecuencia en mesa con una oportunidad personal. Al buscar una carta en el catálogo, abre la sección de probabilidad para ver los conteos de la muestra. Para una bellota particular incluso 9.216 mesas dejan muy pocos casos.</p>
+<h2 id="densidad-y-dispersion">Densidad y dispersión</h2>
+<p>Se generaron 60.000 sobres con semilla 81557. Las medias se calculan directamente con los pesos. Los percentiles y la desviación se estiman con esos sobres. Las funciones se solapan y se filtran por nota ≥5, salvo comandantes. Las columnas de jugables y premium excluyen tierras y cartas externas al mazo. La desviación de 24 presupone sobres independientes.</p>
+<div aria-label="Tabla desplazable" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Papel</th>
+<th style="text-align: right;">Media por sobre</th>
+<th style="text-align: right;">P10–P90</th>
+<th style="text-align: right;">Media por mesa ± desviación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jugables</td>
+<td style="text-align: right;">15,61</td>
+<td style="text-align: right;">13–18</td>
+<td style="text-align: right;">374,8 ± 8,8</td>
+</tr>
+<tr>
+<td>Premium</td>
+<td style="text-align: right;">2,08</td>
+<td style="text-align: right;">1–4</td>
+<td style="text-align: right;">50,0 ± 6,2</td>
+</tr>
+<tr>
+<td>Comandantes</td>
+<td style="text-align: right;">2,55</td>
+<td style="text-align: right;">2–3</td>
+<td style="text-align: right;">61,1 ± 3,5</td>
+</tr>
+<tr>
+<td>Mando ≥8</td>
+<td style="text-align: right;">1,24</td>
+<td style="text-align: right;">0–2</td>
+<td style="text-align: right;">29,9 ± 3,7</td>
+</tr>
+<tr>
+<td>Ramp</td>
+<td style="text-align: right;">1,67</td>
+<td style="text-align: right;">0–3</td>
+<td style="text-align: right;">40,2 ± 5,9</td>
+</tr>
+<tr>
+<td>Fijación</td>
+<td style="text-align: right;">0,97</td>
+<td style="text-align: right;">0–2</td>
+<td style="text-align: right;">23,2 ± 4,6</td>
+</tr>
+<tr>
+<td>Robo</td>
+<td style="text-align: right;">1,83</td>
+<td style="text-align: right;">0–3</td>
+<td style="text-align: right;">44,0 ± 6,2</td>
+</tr>
+<tr>
+<td>Interacción</td>
+<td style="text-align: right;">3,33</td>
+<td style="text-align: right;">1–5</td>
+<td style="text-align: right;">79,8 ± 8,0</td>
+</tr>
+<tr>
+<td>Barridos</td>
+<td style="text-align: right;">0,36</td>
+<td style="text-align: right;">0–1</td>
+<td style="text-align: right;">8,7 ± 2,9</td>
+</tr>
+<tr>
+<td>Cierres</td>
+<td style="text-align: right;">1,94</td>
+<td style="text-align: right;">0–4</td>
+<td style="text-align: right;">46,5 ± 6,3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Solo el 31 % de sobres ofrece algún barrido jugable frente a casi el 98 % con interacción. Algunos barridos solo eliminan fichas o cuerpos pequeños. Reserva el que pueda limpiar una mesa perdida y juzga el resto en función de tus propios cuerpos. <a href="sim.html">Simulador y convergencia</a> · <a href="parejas.html">Densidad por identidad</a></p>
+<div class="next"><a href="reglas.html">← Reglas</a><a href="sim.html">Simulación →</a></div></article></main>
+<footer><span>Mystery Booster Commander Edition · 13 dic 2026</span><a href="datos.html">Datos y método</a><span>Draft Atlas is unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. © Wizards of the Coast LLC.</span></footer><script src="study.js"></script></body></html>

@@ -1,0 +1,55 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101c29"><title>Descargas · Draft Atlas MBC</title><link rel="icon" href="../compass.svg"><link rel="stylesheet" href="study.css"></head><body>
+<header><div><a href="index.html"><img width="30" height="30" alt="" src="../compass.svg"> Draft Atlas</a><a href="../">← Buscar cartas</a></div></header>
+<main><nav aria-label="Estudio"><a href="index.html">Decisiones rápidas</a><a href="colores.html">Colores</a><a href="parejas.html">Combinaciones</a><a href="commanders.html">Comandantes</a><a href="arquetipos.html">Arquetipos</a><a href="combos.html">Combos</a><a href="mana.html">Mazos y maná</a><a href="reglas.html">Reglas</a><a href="modelo.html">Sobres</a><a href="sim.html">Simulación</a><a href="sensitivity.html">Sensibilidad</a><a href="catalog.html">Catálogo</a><a href="audit.html">Auditoría</a><a href="datos.html" aria-current="page">Descargas</a></nav><article><p class="eyebrow">MBC · Descargas · 14 / 14</p><h1 id="descargas-y-cobertura">Descargas y cobertura</h1>
+<p><strong>2.347 cartas puntuadas de 2.347 identificadas</strong> · 256 comandantes · 12.565 parejas · 249 líneas de combo candidatas. Corte del catálogo y simulación del 13 de diciembre de 2026.</p>
+<ul>
+<li><a href="draft-atlas.zip">Descargar estudio, catálogo y simulador Python en ZIP</a></li>
+<li><a href="ratings.csv">Todas las valoraciones en CSV</a> · <a href="../ratings.json">JSON por Scryfall ID</a></li>
+<li><a href="../cards.json">Catálogo web en JSON</a> · <a href="../prices.json">Precios por ID</a></li>
+<li><a href="commanders.csv">Clasificación de comandantes</a> · <a href="partners.csv">Parejas de partners</a> · <a href="combos.csv">Combos con sus fuentes</a></li>
+<li><a href="frecuencias.csv">Probabilidades de apertura</a> · <a href="acceso.csv">Acceso por asiento</a> · <a href="estrategias.csv">Estrategias</a></li>
+</ul>
+<p>El ZIP incluye el catálogo completo, los archivos de valoración y los lotes originales, las fuentes y semillas del modelo, los CSV de todas las secciones y el código para repetir los cálculos. Las probabilidades de las tablas CSV están en escala 0–1 salvo las columnas pct de combos, que son porcentajes. Usa id de Scryfall como clave común. En precios, consulta el objeto prices. El catálogo de origen de Scryfall puede conservar referencias a acabados de otras ediciones y carecer de dos identificadores recuperados en el cruce posterior.</p>
+<h2 id="que-precio-estas-viendo">Qué precio estás viendo</h2>
+<p>Se cruzó el <a href="https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_1.json">catálogo de productos de Cardmarket</a> del 11 de diciembre con su <a href="https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_1.json">guía de precios en euros</a> del <strong>12 de diciembre de 2026 a las 02:44 CET</strong>. Es una instantánea. Los precios no se actualizan automáticamente y no incluyen envío, estado, idioma ni reputación de vendedor.</p>
+<div aria-label="Tabla desplazable" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Resultado del cruce</th>
+<th style="text-align: right;">Cartas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID de producto asociado</td>
+<td style="text-align: right;">2.341</td>
+</tr>
+<tr>
+<td class="text">Tendencia normal o foil disponible</td>
+<td style="text-align: right;">2.284</td>
+</tr>
+<tr>
+<td class="text">Solo mínimo anunciado, sin tendencia</td>
+<td style="text-align: right;">56</td>
+</tr>
+<tr>
+<td>Producto sin dato utilizable</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Sin producto verificable</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table></div>
+<p>La tendencia, la media de siete días y el mínimo son magnitudes distintas. Cero o vacío se trata como falta de dato. El mínimo general puede incluir foil. En PLST y MB2 puede corresponder al mismo producto de mercado usado en una tirada anterior. No se asignó el precio de otra impresión solo porque coincidiera el nombre. Los 23 códigos originales discrepantes y seis variantes que requirieron desempate están en <a href="catalog.html">Catálogo</a>. Comprueba el sello y la imagen antes de valorar una carta física. Las coincidencias por identificador no equivalen a una revisión manual de todos los anuncios.</p>
+<p><strong>Sin ID confirmado</strong> quedan Brinelin, the Moon Kraken, Laboratory Maniac, Haze of Rage, Skyline Despot, Sting-Slinger y Phyrexian Triniform. Clinquant Skymage tiene ID pero no precio utilizable. Warchief Giant y Baeloth Barrityl, Entertainer se recuperaron por coincidencia única dentro de la expansión de reimpresiones 6927. El nombre «Gradmother Goby» en la guía se conserva asociado a Grandmother Goby por el ID 917835 de Scryfall.</p>
+<h2 id="como-se-puntuo">Cómo se puntuó</h2>
+<p>La unidad es la impresión de catálogo. Los acabados no reciben otra nota estratégica. Tres agentes de evaluación, incluido el coordinador, repartieron 55 lotes de hasta 45 cartas dentro de cada plaza. Cada entrada recibió una valoración explícita de biblioteca, funciones ordenadas por importancia, observación táctica individual y, cuando procedía, una segunda nota para la zona de mando. La guía de precios se cruzó por separado y no participa en las notas.</p>
+<p>Antes de evaluar, cuatro lecturas puntuaron doce referencias comunes y una nota de mando. Sol Ring 10, Cultivate 8, Divination 5,5 y Duress 2 fueron algunas anclas, con independencia de que la referencia forme parte del producto. La segunda comprobación sobre 50 cartas reales dio una discrepancia absoluta media de 0,22. Se contrastaron efectos equivalentes y excepciones de reglas. <a href="audit.html">Auditoría y correcciones</a>.</p>
+<p><strong>Biblioteca.</strong> De 0 a 2 casi sin uso ordinario, 3 desaconsejable, 4 situacional, 5 jugable, 6 sólida, 7 fuerte, 8 prioritaria, 9 premium y 10 excepcional. Los tiers S, A, B, C, D, E y F empiezan en 9, 8, 7, 6, 5, 4 y 0 respectivamente. La nota expresa un juicio de potencia esperada en una mesa de cuatro. La confianza es cualitativa y baja en las cartas de prueba y de bellota. Las conspiraciones se valoran por su utilidad externa, aunque no ocupan una de las 60.</p>
+<p><strong>Primer pick.</strong> Se usa el mayor valor entre biblioteca y mando, con medio punto de descuento en mando sin partner genérico. Se resta 0,5 por cada color posterior al primero, 0,5 por triple símbolo y 0,5 si el papel principal es una sinergia de suelo bajo. Puede sumar 0,5 por flexibilidad incolora, buen partner o aceleración y fijación tempranas. No se acumula ese incremento. Ramos y Nephilim Epochal se ajustan por su coste realmente pagable, Can't Quite Recall queda en cero. Es una regla editorial, no una probabilidad.</p>
+<p><strong>Contexto.</strong> Los puntos fuertes, riesgos y condiciones se amplían mediante reglas por función, valor de maná e identidad. Los arquetipos se infieren del texto en inglés, tipo y funciones. Los habilitadores y recompensas reciben normalmente entre 0,5 y 1 punto adicional al tener apoyo, hasta 2 en sinergias estrechas. Las afinidades y los comandantes sugeridos se generan por compatibilidad y etiquetas, con 117 fichas de enlaces revisadas expresamente. Pueden aparecer falsos positivos. Una afinidad no asegura un combo. Para los partners se revisaron 149 parejas tácticamente, incluidas todas las de 10, y las demás tienen puntuación heurística.</p>
+<p><strong>Incertidumbre.</strong> Los intervalos de Monte Carlo miden muestreo bajo el modelo. No cubren error del evaluador, orden físico en una caja, pericia, política de mesa ni resultados de partidas. Las notas por arquetipo sirven para consultar una carta en contexto y no sustituyen el recuento de piezas realmente drafteadas. <a href="modelo.html">Cómo se generan los sobres</a> · <a href="sim.html">Simulación</a> · <a href="sensitivity.html">Sensibilidad</a>.</p>
+<div class="next"><a href="audit.html">← Auditoría</a><a href="index.html">Decisiones rápidas →</a></div></article></main>
+<footer><span>Mystery Booster Commander Edition · 13 dic 2026</span><a href="datos.html">Datos y método</a><span>Draft Atlas is unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. © Wizards of the Coast LLC.</span></footer><script src="study.js"></script></body></html>

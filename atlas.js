@@ -173,6 +173,90 @@ function pair(label,value){return `<div class="duo"><span>${esc(label)}</span><b
 function paragraph(label,value){return value&&value.length?`<p><b>${label}</b> ${esc(Array.isArray(value)?value.join(' · '):value)}</p>`:''}
 function external(url,label){return href(url)?`<a href="${href(url)}" target="_blank" rel="noopener noreferrer">${label}${svg('out')}</a>`:''}
 function stat(label,value){return `<div>${label}<strong class="mark ${rank(value)}">${grade(value)}</strong></div>`}
+let lookup;
+function getLookup(){
+ if(!lookup){
+   lookup=json('estudio/lookup.json').catch(error=>{lookup=null;throw error;});
+ }
+ return lookup;
+}
+function percent(x){
+ if(x===0)return '0 %';
+ if(x<0.00001)return '<0,001 %';
+ return (x*100).toLocaleString('es-ES',{maximumFractionDigits:x<0.001?3:2})+' %';
+}
+function accessView(c,data){
+ const [one,three,table,given,seen,taken]=data.access[c.id];
+ const estimate=k=>`${percent(k/data.n)} (${k})`;
+ const n=data.n.toLocaleString('es-ES');
+ return `<p><b>Aperturas estimadas por slot</b></p>
+ ${pair('En un sobre',percent(one))}${pair('En mis tres sobres',percent(three))}${pair('En los 24 de la mesa',percent(table))}
+ <p>Al menos una copia. El modelo supone sobres independientes. La colación real puede variar.</p>
+ <p><b>Asiento adaptable en ${n} drafts simulados</b></p>
+ ${pair('Me la pasan',estimate(given))}${pair('Puedo elegirla',estimate(seen))}${pair('La elijo',estimate(taken))}
+ <p>«Me la pasan» solo cuenta sobres ajenos antes de la vuelta. «Puedo elegirla» también incluye las que abro. Cada cifra cuenta drafts con al menos un caso. Los eventos se solapan.</p>
+ ${Math.min(given,seen,taken)<30?'<p class="caution">Hay pocos casos en alguna estimación. Un cero observado no implica que sea imposible.</p>':''}`;
+}
+function partnerView(root,c,data){
+ const idx=data.cmd.indexOf(c.id);
+ const choices=data.pairs.filter(([a,b])=>a===idx||b===idx).map(([a,b,identity,power,p24,p3,kind,reviewed,plan])=>({
+   other:byId.get(data.cmd[a===idx?b:a]),identity,power,p24,p3,kind,reviewed,plan,duplicate:a===b
+ }));
+ if(!choices.length){
+   root.innerHTML='<p>Este comandante va solo. No hay parejas compatibles en el catálogo de MBC.</p>';
+   return;
+ }
+ const ambiguous=choices.some(p=>p.kind===2);
+ root.innerHTML=`<p>${choices[0].kind===1?'Partner with solo admite la pareja indicada.':'Primero la nota de la pareja. En caso de empate, priorizamos la más probable en la mesa.'}</p>
+ <p>Las frecuencias estiman que las dos cartas aparezcan entre los 24 sobres de la mesa o en tus tres sobres. Otros jugadores pueden elegirlas.</p>
+ ${ambiguous?'<p class="caution">Las parejas marcadas Background usan el partner genérico de MBC en lugar de Choose a Background. Confirma la interpretación con la mesa o el juez.</p><label class="check"><input type="checkbox" class="strict">Excluir casos Background</label>':''}
+ <label class="findpartner">Buscar pareja para ${esc(c.name)}<input type="search" autocomplete="off" placeholder="Nombre del otro comandante"></label>
+ <div class="matches" aria-live="polite"></div><button type="button" class="morepairs">Ver más parejas</button>`;
+ const box=root.querySelector('.matches'),field=root.querySelector('input[type=search]'),strict=root.querySelector('.strict'),next=root.querySelector('.morepairs');
+ let limit=3;
+ function results(){
+   const term=plain(field.value);
+   const matches=choices.filter(x=>term.split(/\s+/).every(w=>x.other.searchName.includes(w)));
+   const found=matches.filter(x=>!strict?.checked||x.kind!==2);
+   next.hidden=found.length<=limit;
+   if(!found.length){
+     const known=cards.find(x=>x.searchName===term);
+     const message=matches.length?'Solo hay parejas con Background para esta búsqueda.':known?`${esc(known.name)} no puede compartir la zona de mando con ${esc(c.name)} en este modelo.`:'Sin parejas con ese nombre. Prueba solo el nombre de pila.';
+     box.innerHTML=`<p>${message}</p>`;
+     return;
+   }
+   box.innerHTML=`<p>${found.length} ${found.length===1?'pareja compatible':'parejas compatibles'}</p>`+found.slice(0,limit).map((x,i)=>`
+     <section class="candidate">
+       <div class="duo"><strong>${esc(x.other.name)}${x.duplicate?' ×2':''}</strong><b class="mark ${rank(x.power)}">${grade(x.power)} / 10</b></div>
+       <div class="tags">${!i&&!term?'<span class="gold">Mejor nota</span>':''}<span>${esc(x.identity)}</span><span>${['Partner','Partner with','Background · consultar'][x.kind]}</span>${x.duplicate?'<span>Dos copias físicas</span>':''}</div>
+       <p>Mesa <b>${percent(x.p24)}</b> · Mis tres sobres <b>${percent(x.p3)}</b></p>
+       <p>${esc(data.plans[x.plan])}</p>
+       <small>${x.reviewed?'Con revisión individual':'Estimación por roles y curva'}</small>
+     </section>`).join('');
+ }
+ field.oninput=()=>{limit=3;results()};
+ if(strict)strict.onchange=field.oninput;
+ next.onclick=()=>{limit+=8;results()};
+ results();
+}
+function bindReports(c){
+ for(const panel of preview.querySelectorAll('[data-lookup]')){
+   const body=panel.querySelector('div');
+   panel.ontoggle=async()=>{
+     if(!panel.open||body.dataset.ready)return;
+     body.textContent='Cargando…';
+     try{
+       const data=await getLookup();
+       if(!panel.isConnected)return;
+       if(panel.dataset.lookup==='access')body.innerHTML=accessView(c,data);
+       else partnerView(body,c,data);
+       body.dataset.ready='true';
+     }catch{
+       body.textContent='No se pudo cargar el estudio. Cierra y abre esta sección para reintentar.';
+     }
+   };
+ }
+}
 function showCard(c){
  active=c;face=0;
  preview.hidden=!c||mobile.matches&&!detail.open;
@@ -192,18 +276,21 @@ function showCard(c){
  </div>
  <div class="tags">${c.commander?'<span class="gold">Comandante</span>':''}${c.partner?'<span class="gold">Partner</span>':''}${(s.roles||[]).map(r=>`<span>${esc(r)}</span>`).join('')}</div>
  ${s.why?`<p class="why">${esc(s.why)}</p>`:''}
+ ${c.commander?'<details data-lookup="partners"><summary>Parejas de comandantes</summary><div></div></details>':''}
+ <details data-lookup="access"><summary>Probabilidad de verla y elegirla</summary><div></div></details>
  ${s.overall!=null?`<details open><summary>Cuándo elegirla</summary>${paragraph('A favor',s.strength)}${paragraph('En contra',s.weakness)}${paragraph('Sube',s.up)}${paragraph('Baja',s.down)}<p>Tier ${esc(s.tier)} · Confianza ${esc(s.confidence)}</p></details>
  <details><summary>Sinergias y arquetipos</summary><p>Cruces por función e identidad. Revisa las condiciones antes de buscar una pareja. «+ color» requiere otro comandante o un emblema válido.</p>${paragraph('Afinidades estimadas',s.synergies)}${paragraph('Comandantes compatibles',s.commanders)}${Object.entries(s.archetypes||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>pair(k,grade(v))).join('')}</details>`:''}
  <div class="links">${external(p.url,'Cardmarket')}${external(c.scryfall_uri,'Scryfall')}</div>
  <details open><summary>Cardmarket · ${esc(priceDate||'Sin datos')}</summary>
  ${pair('Tendencia normal',cash(p.trend))}${pair('Tendencia foil',cash(p.foil))}${pair('Media 7 días',cash(p.avg7))}${pair('Media foil 7 días',cash(p.foilAvg7))}${pair('Mínimo listado',cash(p.low))}${pair('Mínimo foil',cash(p.foilLow))}
- <p>El mínimo puede incluir foil. ${['plst','mb2'].includes(c.set)?'Producto compartido con otras ediciones. ':''}${p.cardmarket_id?'Producto #'+esc(p.cardmarket_id):'Sin producto confirmado.'}</p></details>
+ <p>El mínimo puede incluir foil. ${['plst','mb2'].includes(c.set)?'Este producto puede agrupar otras ediciones. ':''}${p.cardmarket_id?'Producto #'+esc(p.cardmarket_id):'Sin producto confirmado.'}</p>${c.match==='crosswalk'?'<p class="caution">El código original de Wizards ('+esc(c.official_set)+') difiere de esta referencia. Comprueba imagen y sello antes de usar el precio.</p>':''}</details>
  <details open><summary>Texto y edición</summary>
  ${paragraph('Identidad',c.color_identity.map(k=>colors[k]).join(', ')||'Incolora')}${paragraph('Slot',c.slots.map(k=>slots[k]||k))}
  <p>${esc(c.oracle_text)}</p>
  <p>${esc(c.set.toUpperCase())} #${esc(c.collector_number)} · ${esc(rarity[c.rarity]||c.rarity)}${c.artist?' · '+esc(c.artist):''}</p></details>`;
  if(pic)$('.cardpic').onclick=()=>{$('#zoom button').innerHTML=$('.cardpic').innerHTML;$('#zoom').showModal()};
  if(faces.length>1)$('.flip').onclick=()=>{face=(face+1)%faces.length;$('.cardpic img').src=faces[face].image_uris.normal};
+ bindReports(c);
  $('#rail').scrollTop=detail.scrollTop=0;
 }
 function openCard(c){

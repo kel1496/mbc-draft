@@ -1,0 +1,1141 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101c29"><title>Simulación · Draft Atlas MBC</title><link rel="icon" href="../compass.svg"><link rel="stylesheet" href="study.css"></head><body>
+<header><div><a href="index.html"><img width="30" height="30" alt="" src="../compass.svg"> Draft Atlas</a><a href="../">← Buscar cartas</a></div></header>
+<main><nav aria-label="Estudio"><a href="index.html">Decisiones rápidas</a><a href="colores.html">Colores</a><a href="parejas.html">Combinaciones</a><a href="commanders.html">Comandantes</a><a href="arquetipos.html">Arquetipos</a><a href="combos.html">Combos</a><a href="mana.html">Mazos y maná</a><a href="reglas.html">Reglas</a><a href="modelo.html">Sobres</a><a href="sim.html" aria-current="page">Simulación</a><a href="sensitivity.html">Sensibilidad</a><a href="catalog.html">Catálogo</a><a href="audit.html">Auditoría</a><a href="datos.html">Descargas</a></nav><article><p class="eyebrow">MBC · Simulación · 10 / 14</p><h1 id="simulacion-de-commander-draft">Simulación de Commander Draft</h1>
+<p><strong>420.864 drafts completos</strong>, contando las repeticiones emparejadas. En el escenario central hay 9.216 mesas independientes por estrategia. Dentro de cada escenario, repetir una mesa cambia la política del asiento observado. Se simulan selecciones y composición del mazo. No se simulan partidas ni se estiman tasas de victoria.</p>
+<p>Entre las políticas sin pareja preasignada, la mayor nota media del núcleo es de <strong>B</strong>, con 6,70 frente a 6,69 de G. Una diferencia de 0,29 puntos sumados en 36 cartas debe leerse frente a la subjetividad de las notas y el error del modelo.</p>
+<h2 id="mesa-mixta">Mesa mixta</h2>
+<div aria-label="Tabla desplazable" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Política</th>
+<th style="text-align: right;">Nota media</th>
+<th style="text-align: right;">P10–P90</th>
+<th style="text-align: right;">Jugables</th>
+<th style="text-align: right;">≥36</th>
+<th style="text-align: right;">Estructura</th>
+<th style="text-align: right;">Con jefe</th>
+<th style="text-align: right;">Pareja</th>
+<th style="text-align: right;">Jefe ≥8</th>
+<th style="text-align: right;">Nota jefe*</th>
+<th style="text-align: right;">Δ vs adaptar ± IC95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B</td>
+<td style="text-align: right;">6,70</td>
+<td style="text-align: right;">6,39–7,01</td>
+<td style="text-align: right;">40,3</td>
+<td style="text-align: right;">84,8%</td>
+<td style="text-align: right;">83,0%</td>
+<td style="text-align: right;">99,5%</td>
+<td style="text-align: right;">72,5%</td>
+<td style="text-align: right;">87,9%</td>
+<td style="text-align: right;">8,78</td>
+<td style="text-align: right;">+0.020 ± 0.005</td>
+</tr>
+<tr>
+<td>G</td>
+<td style="text-align: right;">6,69</td>
+<td style="text-align: right;">6,39–6,99</td>
+<td style="text-align: right;">40,6</td>
+<td style="text-align: right;">86,2%</td>
+<td style="text-align: right;">84,6%</td>
+<td style="text-align: right;">99,3%</td>
+<td style="text-align: right;">68,3%</td>
+<td style="text-align: right;">88,8%</td>
+<td style="text-align: right;">8,75</td>
+<td style="text-align: right;">+0.012 ± 0.005</td>
+</tr>
+<tr>
+<td>Abierto 1</td>
+<td style="text-align: right;">6,69</td>
+<td style="text-align: right;">6,39–6,99</td>
+<td style="text-align: right;">39,9</td>
+<td style="text-align: right;">84,5%</td>
+<td style="text-align: right;">82,1%</td>
+<td style="text-align: right;">99,5%</td>
+<td style="text-align: right;">71,5%</td>
+<td style="text-align: right;">85,7%</td>
+<td style="text-align: right;">8,68</td>
+<td style="text-align: right;">+0.007 ± 0.004</td>
+</tr>
+<tr>
+<td>Adaptar</td>
+<td style="text-align: right;">6,68</td>
+<td style="text-align: right;">6,38–6,99</td>
+<td style="text-align: right;">40,5</td>
+<td style="text-align: right;">85,6%</td>
+<td style="text-align: right;">83,9%</td>
+<td style="text-align: right;">99,4%</td>
+<td style="text-align: right;">72,6%</td>
+<td style="text-align: right;">87,3%</td>
+<td style="text-align: right;">8,72</td>
+<td style="text-align: right;">+0.000 ± 0.000</td>
+</tr>
+<tr>
+<td>Fijar pronto</td>
+<td style="text-align: right;">6,68</td>
+<td style="text-align: right;">6,36–6,99</td>
+<td style="text-align: right;">41,2</td>
+<td style="text-align: right;">87,7%</td>
+<td style="text-align: right;">85,9%</td>
+<td style="text-align: right;">99,6%</td>
+<td style="text-align: right;">76,2%</td>
+<td style="text-align: right;">90,0%</td>
+<td style="text-align: right;">8,80</td>
+<td style="text-align: right;">-0.001 ± 0.005</td>
+</tr>
+<tr>
+<td>U</td>
+<td style="text-align: right;">6,67</td>
+<td style="text-align: right;">6,36–6,99</td>
+<td style="text-align: right;">41,3</td>
+<td style="text-align: right;">89,3%</td>
+<td style="text-align: right;">87,5%</td>
+<td style="text-align: right;">99,3%</td>
+<td style="text-align: right;">70,6%</td>
+<td style="text-align: right;">88,0%</td>
+<td style="text-align: right;">8,72</td>
+<td style="text-align: right;">-0.008 ± 0.005</td>
+</tr>
+<tr>
+<td>Bombas</td>
+<td style="text-align: right;">6,66</td>
+<td style="text-align: right;">6,35–6,99</td>
+<td style="text-align: right;">39,4</td>
+<td style="text-align: right;">79,4%</td>
+<td style="text-align: right;">75,2%</td>
+<td style="text-align: right;">99,3%</td>
+<td style="text-align: right;">67,4%</td>
+<td style="text-align: right;">86,8%</td>
+<td style="text-align: right;">8,73</td>
+<td style="text-align: right;">-0.016 ± 0.003</td>
+</tr>
+<tr>
+<td>W</td>
+<td style="text-align: right;">6,65</td>
+<td style="text-align: right;">6,36–6,94</td>
+<td style="text-align: right;">41,9</td>
+<td style="text-align: right;">91,2%</td>
+<td style="text-align: right;">90,1%</td>
+<td style="text-align: right;">99,6%</td>
+<td style="text-align: right;">75,8%</td>
+<td style="text-align: right;">85,5%</td>
+<td style="text-align: right;">8,71</td>
+<td style="text-align: right;">-0.027 ± 0.006</td>
+</tr>
+<tr>
+<td>Sinergia</td>
+<td style="text-align: right;">6,64</td>
+<td style="text-align: right;">6,33–6,94</td>
+<td style="text-align: right;">40,0</td>
+<td style="text-align: right;">83,2%</td>
+<td style="text-align: right;">81,0%</td>
+<td style="text-align: right;">99,4%</td>
+<td style="text-align: right;">72,5%</td>
+<td style="text-align: right;">87,2%</td>
+<td style="text-align: right;">8,72</td>
+<td style="text-align: right;">-0.041 ± 0.003</td>
+</tr>
+<tr>
+<td>R</td>
+<td style="text-align: right;">6,64</td>
+<td style="text-align: right;">6,35–6,93</td>
+<td style="text-align: right;">42,5</td>
+<td style="text-align: right;">92,8%</td>
+<td style="text-align: right;">91,2%</td>
+<td style="text-align: right;">99,7%</td>
+<td style="text-align: right;">76,6%</td>
+<td style="text-align: right;">86,7%</td>
+<td style="text-align: right;">8,72</td>
+<td style="text-align: right;">-0.041 ± 0.006</td>
+</tr>
+<tr>
+<td>Ramp y fixing</td>
+<td style="text-align: right;">6,63</td>
+<td style="text-align: right;">6,33–6,93</td>
+<td style="text-align: right;">39,7</td>
+<td style="text-align: right;">81,6%</td>
+<td style="text-align: right;">79,2%</td>
+<td style="text-align: right;">99,5%</td>
+<td style="text-align: right;">68,7%</td>
+<td style="text-align: right;">85,6%</td>
+<td style="text-align: right;">8,69</td>
+<td style="text-align: right;">-0.055 ± 0.004</td>
+</tr>
+<tr>
+<td>Recursos</td>
+<td style="text-align: right;">6,61</td>
+<td style="text-align: right;">6,29–6,92</td>
+<td style="text-align: right;">39,4</td>
+<td style="text-align: right;">79,9%</td>
+<td style="text-align: right;">76,8%</td>
+<td style="text-align: right;">99,5%</td>
+<td style="text-align: right;">71,4%</td>
+<td style="text-align: right;">87,5%</td>
+<td style="text-align: right;">8,74</td>
+<td style="text-align: right;">-0.074 ± 0.004</td>
+</tr>
+<tr>
+<td>Potencia</td>
+<td style="text-align: right;">6,56</td>
+<td style="text-align: right;">5,49–7,38</td>
+<td style="text-align: right;">37,3</td>
+<td style="text-align: right;">47,5%</td>
+<td style="text-align: right;">4,8%</td>
+<td style="text-align: right;">98,9%</td>
+<td style="text-align: right;">14,3%</td>
+<td style="text-align: right;">61,3%</td>
+<td style="text-align: right;">7,98</td>
+<td style="text-align: right;">-0.118 ± 0.015</td>
+</tr>
+<tr>
+<td>Comandante</td>
+<td style="text-align: right;">6,55</td>
+<td style="text-align: right;">6,21–6,88</td>
+<td style="text-align: right;">37,7</td>
+<td style="text-align: right;">68,1%</td>
+<td style="text-align: right;">60,7%</td>
+<td style="text-align: right;">100,0%</td>
+<td style="text-align: right;">76,8%</td>
+<td style="text-align: right;">85,6%</td>
+<td style="text-align: right;">8,70</td>
+<td style="text-align: right;">-0.135 ± 0.004</td>
+</tr>
+<tr>
+<td>Forzar fichas</td>
+<td style="text-align: right;">6,54</td>
+<td style="text-align: right;">6,24–6,85</td>
+<td style="text-align: right;">39,2</td>
+<td style="text-align: right;">78,4%</td>
+<td style="text-align: right;">75,8%</td>
+<td style="text-align: right;">99,5%</td>
+<td style="text-align: right;">74,1%</td>
+<td style="text-align: right;">87,0%</td>
+<td style="text-align: right;">8,71</td>
+<td style="text-align: right;">-0.140 ± 0.005</td>
+</tr>
+<tr>
+<td>Precio</td>
+<td style="text-align: right;">6,32</td>
+<td style="text-align: right;">5,94–6,69</td>
+<td style="text-align: right;">34,1</td>
+<td style="text-align: right;">36,5%</td>
+<td style="text-align: right;">28,9%</td>
+<td style="text-align: right;">99,9%</td>
+<td style="text-align: right;">71,8%</td>
+<td style="text-align: right;">79,1%</td>
+<td style="text-align: right;">8,48</td>
+<td style="text-align: right;">-0.363 ± 0.006</td>
+</tr>
+</tbody>
+</table></div>
+<p>*Nota de la mejor carta en zona de mando entre los mazos que la usan. Jefe ≥8 usa todas las mesas como denominador. Los intervalos son aproximados, emparejados, sin corrección por comparaciones múltiples.</p>
+<h2 id="comparacion-forzando-pareja-desde-la-primera-seleccion">Comparación forzando pareja desde la primera selección</h2>
+<p>Cada política prioriza dos identidades concretas desde el primer sobre y después reconstruye libremente. La última columna mide la proporción que conserva ambos colores, aunque añada un tercero. El umbral de suficiencia sigue siendo 36 jugables de nota ≥5.</p>
+<div aria-label="Tabla desplazable" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Pareja</th>
+<th style="text-align: right;">Nota</th>
+<th style="text-align: right;">Jugables</th>
+<th style="text-align: right;">≥36</th>
+<th style="text-align: right;">Estructura</th>
+<th style="text-align: right;">Con jefe</th>
+<th style="text-align: right;">Pareja de jefes</th>
+<th style="text-align: right;">Jefe ≥8</th>
+<th style="text-align: right;">Conserva colores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BG</td>
+<td style="text-align: right;">6,74</td>
+<td style="text-align: right;">39,8</td>
+<td style="text-align: right;">82,5%</td>
+<td style="text-align: right;">81,5%</td>
+<td style="text-align: right;">98,8%</td>
+<td style="text-align: right;">66,1%</td>
+<td style="text-align: right;">85,0%</td>
+<td style="text-align: right;">99,7%</td>
+</tr>
+<tr>
+<td>UB</td>
+<td style="text-align: right;">6,73</td>
+<td style="text-align: right;">41,3</td>
+<td style="text-align: right;">89,2%</td>
+<td style="text-align: right;">87,8%</td>
+<td style="text-align: right;">98,9%</td>
+<td style="text-align: right;">67,8%</td>
+<td style="text-align: right;">84,3%</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>UG</td>
+<td style="text-align: right;">6,71</td>
+<td style="text-align: right;">41,5</td>
+<td style="text-align: right;">90,6%</td>
+<td style="text-align: right;">89,2%</td>
+<td style="text-align: right;">98,2%</td>
+<td style="text-align: right;">63,1%</td>
+<td style="text-align: right;">87,3%</td>
+<td style="text-align: right;">99,7%</td>
+</tr>
+<tr>
+<td>WB</td>
+<td style="text-align: right;">6,70</td>
+<td style="text-align: right;">42,0</td>
+<td style="text-align: right;">91,4%</td>
+<td style="text-align: right;">90,5%</td>
+<td style="text-align: right;">99,3%</td>
+<td style="text-align: right;">73,8%</td>
+<td style="text-align: right;">77,6%</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>WG</td>
+<td style="text-align: right;">6,69</td>
+<td style="text-align: right;">42,3</td>
+<td style="text-align: right;">93,5%</td>
+<td style="text-align: right;">92,9%</td>
+<td style="text-align: right;">99,4%</td>
+<td style="text-align: right;">68,2%</td>
+<td style="text-align: right;">83,1%</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>BR</td>
+<td style="text-align: right;">6,68</td>
+<td style="text-align: right;">42,6</td>
+<td style="text-align: right;">92,7%</td>
+<td style="text-align: right;">91,5%</td>
+<td style="text-align: right;">99,2%</td>
+<td style="text-align: right;">75,0%</td>
+<td style="text-align: right;">82,8%</td>
+<td style="text-align: right;">99,7%</td>
+</tr>
+<tr>
+<td>RG</td>
+<td style="text-align: right;">6,67</td>
+<td style="text-align: right;">43,2</td>
+<td style="text-align: right;">94,4%</td>
+<td style="text-align: right;">93,8%</td>
+<td style="text-align: right;">99,2%</td>
+<td style="text-align: right;">70,0%</td>
+<td style="text-align: right;">85,6%</td>
+<td style="text-align: right;">99,6%</td>
+</tr>
+<tr>
+<td>WU</td>
+<td style="text-align: right;">6,66</td>
+<td style="text-align: right;">43,6</td>
+<td style="text-align: right;">96,3%</td>
+<td style="text-align: right;">95,5%</td>
+<td style="text-align: right;">99,1%</td>
+<td style="text-align: right;">70,7%</td>
+<td style="text-align: right;">77,5%</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>UR</td>
+<td style="text-align: right;">6,64</td>
+<td style="text-align: right;">44,2</td>
+<td style="text-align: right;">96,9%</td>
+<td style="text-align: right;">95,4%</td>
+<td style="text-align: right;">99,3%</td>
+<td style="text-align: right;">71,1%</td>
+<td style="text-align: right;">80,4%</td>
+<td style="text-align: right;">99,7%</td>
+</tr>
+<tr>
+<td>WR</td>
+<td style="text-align: right;">6,60</td>
+<td style="text-align: right;">44,9</td>
+<td style="text-align: right;">97,6%</td>
+<td style="text-align: right;">97,0%</td>
+<td style="text-align: right;">99,5%</td>
+<td style="text-align: right;">77,7%</td>
+<td style="text-align: right;">75,9%</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="competencia-por-color">Competencia por color</h2>
+<p>Tres asientos rivales elegidos al azar fuerzan el color indicado. Los demás mantienen sus perfiles, por lo que puede haber coincidencias adicionales. Esta tabla compara al mismo jugador que fuerza dicho color con la mesa mixta de las mismas semillas.</p>
+<div aria-label="Tabla desplazable" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Color</th>
+<th style="text-align: right;">Nota mixta</th>
+<th style="text-align: right;">Nota en disputa</th>
+<th style="text-align: right;">Δ emparejada ± IC95</th>
+<th style="text-align: right;">≥36 mixta</th>
+<th style="text-align: right;">≥36 en disputa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W</td>
+<td style="text-align: right;">6,65</td>
+<td style="text-align: right;">6,53</td>
+<td style="text-align: right;">-0.121 ± 0.009</td>
+<td style="text-align: right;">91,5%</td>
+<td style="text-align: right;">73,4%</td>
+</tr>
+<tr>
+<td>U</td>
+<td style="text-align: right;">6,67</td>
+<td style="text-align: right;">6,57</td>
+<td style="text-align: right;">-0.105 ± 0.009</td>
+<td style="text-align: right;">89,3%</td>
+<td style="text-align: right;">75,0%</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">6,70</td>
+<td style="text-align: right;">6,59</td>
+<td style="text-align: right;">-0.105 ± 0.009</td>
+<td style="text-align: right;">85,3%</td>
+<td style="text-align: right;">73,8%</td>
+</tr>
+<tr>
+<td>R</td>
+<td style="text-align: right;">6,64</td>
+<td style="text-align: right;">6,51</td>
+<td style="text-align: right;">-0.121 ± 0.009</td>
+<td style="text-align: right;">92,8%</td>
+<td style="text-align: right;">74,7%</td>
+</tr>
+<tr>
+<td>G</td>
+<td style="text-align: right;">6,69</td>
+<td style="text-align: right;">6,59</td>
+<td style="text-align: right;">-0.104 ± 0.009</td>
+<td style="text-align: right;">86,6%</td>
+<td style="text-align: right;">73,1%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cuando-engana-la-nota-del-nucleo">Cuándo engaña la nota del núcleo</h2>
+<p>Al elegir solo por potencia, el constructor puede compensar una colección dispersa eligiendo comandante de cuatro o cinco colores. La columna de nota restringida repite la decisión <strong>vetando</strong> identidades con menos de cuatro cartas de fijación por cada color a partir del tercero. Los huecos sin hechizo legal valen cero. El resultado mide cuántos puntos de calidad dependen de aceptar esas bases.</p>
+<div aria-label="Tabla desplazable" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Política</th>
+<th style="text-align: right;">3 colores</th>
+<th style="text-align: right;">4 colores</th>
+<th style="text-align: right;">5 colores</th>
+<th style="text-align: right;">Fijación insuficiente</th>
+<th style="text-align: right;">Nota bruta</th>
+<th style="text-align: right;">Nota restringida</th>
+<th style="text-align: right;">≥36 legales tras veto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B</td>
+<td style="text-align: right;">2,6%</td>
+<td style="text-align: right;">0,0%</td>
+<td style="text-align: right;">0,1%</td>
+<td style="text-align: right;">1,6%</td>
+<td style="text-align: right;">6,70</td>
+<td style="text-align: right;">6,70</td>
+<td style="text-align: right;">99,7%</td>
+</tr>
+<tr>
+<td>G</td>
+<td style="text-align: right;">4,2%</td>
+<td style="text-align: right;">0,1%</td>
+<td style="text-align: right;">0,1%</td>
+<td style="text-align: right;">1,3%</td>
+<td style="text-align: right;">6,69</td>
+<td style="text-align: right;">6,69</td>
+<td style="text-align: right;">99,7%</td>
+</tr>
+<tr>
+<td>Abierto 1</td>
+<td style="text-align: right;">3,9%</td>
+<td style="text-align: right;">0,2%</td>
+<td style="text-align: right;">0,3%</td>
+<td style="text-align: right;">2,2%</td>
+<td style="text-align: right;">6,69</td>
+<td style="text-align: right;">6,68</td>
+<td style="text-align: right;">99,5%</td>
+</tr>
+<tr>
+<td>Adaptar</td>
+<td style="text-align: right;">3,1%</td>
+<td style="text-align: right;">0,1%</td>
+<td style="text-align: right;">0,1%</td>
+<td style="text-align: right;">1,4%</td>
+<td style="text-align: right;">6,68</td>
+<td style="text-align: right;">6,68</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>Fijar pronto</td>
+<td style="text-align: right;">3,2%</td>
+<td style="text-align: right;">0,1%</td>
+<td style="text-align: right;">0,1%</td>
+<td style="text-align: right;">1,5%</td>
+<td style="text-align: right;">6,68</td>
+<td style="text-align: right;">6,67</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>U</td>
+<td style="text-align: right;">2,7%</td>
+<td style="text-align: right;">0,1%</td>
+<td style="text-align: right;">0,1%</td>
+<td style="text-align: right;">1,4%</td>
+<td style="text-align: right;">6,67</td>
+<td style="text-align: right;">6,67</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>Bombas</td>
+<td style="text-align: right;">6,9%</td>
+<td style="text-align: right;">0,1%</td>
+<td style="text-align: right;">0,5%</td>
+<td style="text-align: right;">4,2%</td>
+<td style="text-align: right;">6,66</td>
+<td style="text-align: right;">6,65</td>
+<td style="text-align: right;">99,4%</td>
+</tr>
+<tr>
+<td>W</td>
+<td style="text-align: right;">1,8%</td>
+<td style="text-align: right;">0,0%</td>
+<td style="text-align: right;">0,1%</td>
+<td style="text-align: right;">0,9%</td>
+<td style="text-align: right;">6,65</td>
+<td style="text-align: right;">6,65</td>
+<td style="text-align: right;">99,9%</td>
+</tr>
+<tr>
+<td>Sinergia</td>
+<td style="text-align: right;">3,3%</td>
+<td style="text-align: right;">0,1%</td>
+<td style="text-align: right;">0,1%</td>
+<td style="text-align: right;">1,6%</td>
+<td style="text-align: right;">6,64</td>
+<td style="text-align: right;">6,64</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>R</td>
+<td style="text-align: right;">2,1%</td>
+<td style="text-align: right;">0,1%</td>
+<td style="text-align: right;">0,0%</td>
+<td style="text-align: right;">1,0%</td>
+<td style="text-align: right;">6,64</td>
+<td style="text-align: right;">6,64</td>
+<td style="text-align: right;">99,9%</td>
+</tr>
+<tr>
+<td>Ramp y fixing</td>
+<td style="text-align: right;">5,9%</td>
+<td style="text-align: right;">0,7%</td>
+<td style="text-align: right;">0,8%</td>
+<td style="text-align: right;">2,1%</td>
+<td style="text-align: right;">6,63</td>
+<td style="text-align: right;">6,62</td>
+<td style="text-align: right;">99,7%</td>
+</tr>
+<tr>
+<td>Recursos</td>
+<td style="text-align: right;">4,1%</td>
+<td style="text-align: right;">0,2%</td>
+<td style="text-align: right;">0,1%</td>
+<td style="text-align: right;">2,9%</td>
+<td style="text-align: right;">6,61</td>
+<td style="text-align: right;">6,60</td>
+<td style="text-align: right;">99,6%</td>
+</tr>
+<tr>
+<td>Potencia</td>
+<td style="text-align: right;">39,7%</td>
+<td style="text-align: right;">9,8%</td>
+<td style="text-align: right;">24,1%</td>
+<td style="text-align: right;">66,0%</td>
+<td style="text-align: right;">6,56</td>
+<td style="text-align: right;">5,56</td>
+<td style="text-align: right;">20,3%</td>
+</tr>
+<tr>
+<td>Comandante</td>
+<td style="text-align: right;">10,4%</td>
+<td style="text-align: right;">1,1%</td>
+<td style="text-align: right;">1,9%</td>
+<td style="text-align: right;">8,9%</td>
+<td style="text-align: right;">6,55</td>
+<td style="text-align: right;">6,50</td>
+<td style="text-align: right;">97,8%</td>
+</tr>
+<tr>
+<td>Forzar fichas</td>
+<td style="text-align: right;">3,6%</td>
+<td style="text-align: right;">0,1%</td>
+<td style="text-align: right;">0,2%</td>
+<td style="text-align: right;">2,3%</td>
+<td style="text-align: right;">6,54</td>
+<td style="text-align: right;">6,53</td>
+<td style="text-align: right;">99,6%</td>
+</tr>
+<tr>
+<td>Precio</td>
+<td style="text-align: right;">15,8%</td>
+<td style="text-align: right;">0,9%</td>
+<td style="text-align: right;">3,4%</td>
+<td style="text-align: right;">14,3%</td>
+<td style="text-align: right;">6,32</td>
+<td style="text-align: right;">6,23</td>
+<td style="text-align: right;">94,6%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Legales</strong> cuenta todos los hechizos admitidos por identidad, incluso los de nota baja. Con pocas fuentes multicolor, abrir la identidad da acceso teórico a más cartas que las que podrás lanzar en curva. Este veto de sensibilidad puede penalizar demasiado un tercer color con una sola salpicadura ligera y quedarse corto ante costes dobles repartidos.</p>
+<h2 id="sensibilidad">Sensibilidad</h2>
+<p>Las letras W, U, B, R y G identifican una preferencia inicial forzada. La reconstrucción del mazo permite cambiar si al final conviene. <strong>Solo adaptativos</strong> da el perfil adaptable a los siete rivales. <strong>Disputa</strong> fija tres rivales con preferencia por B, el color con la mayor oferta ponderada de cartas de 8+ más un cuarto de las de 5+, atribuidas fraccionalmente por identidad. <strong>Sin forzar fichas</strong> sustituye cada rival que fuerza ese arquetipo por uno adaptativo. <strong>Ruido</strong> sube la desviación de las preferencias por carta de 0,35 a 0,95. <strong>Alternativa</strong> aplica los pesos alternativos del fichero de slots, si existen.</p>
+<div aria-label="Tabla desplazable" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Política</th>
+<th>Entorno</th>
+<th style="text-align: right;">Mesas</th>
+<th style="text-align: right;">Nota</th>
+<th style="text-align: right;">≥36</th>
+<th style="text-align: right;">Estructura</th>
+<th style="text-align: right;">Mantiene color</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adaptar</td>
+<td>Mixta</td>
+<td style="text-align: right;">9216</td>
+<td style="text-align: right;">6,68</td>
+<td style="text-align: right;">85,6%</td>
+<td style="text-align: right;">83,9%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Mixta</td>
+<td style="text-align: right;">9216</td>
+<td style="text-align: right;">6,65</td>
+<td style="text-align: right;">91,2%</td>
+<td style="text-align: right;">90,1%</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>U</td>
+<td>Mixta</td>
+<td style="text-align: right;">9216</td>
+<td style="text-align: right;">6,67</td>
+<td style="text-align: right;">89,3%</td>
+<td style="text-align: right;">87,5%</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Mixta</td>
+<td style="text-align: right;">9216</td>
+<td style="text-align: right;">6,70</td>
+<td style="text-align: right;">84,8%</td>
+<td style="text-align: right;">83,0%</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>R</td>
+<td>Mixta</td>
+<td style="text-align: right;">9216</td>
+<td style="text-align: right;">6,64</td>
+<td style="text-align: right;">92,8%</td>
+<td style="text-align: right;">91,2%</td>
+<td style="text-align: right;">99,6%</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Mixta</td>
+<td style="text-align: right;">9216</td>
+<td style="text-align: right;">6,69</td>
+<td style="text-align: right;">86,2%</td>
+<td style="text-align: right;">84,6%</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>Adaptar</td>
+<td>Sin forzar fichas</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,66</td>
+<td style="text-align: right;">85,0%</td>
+<td style="text-align: right;">83,1%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Fijar pronto</td>
+<td>Sin forzar fichas</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,67</td>
+<td style="text-align: right;">87,4%</td>
+<td style="text-align: right;">85,7%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Abierto 1</td>
+<td>Sin forzar fichas</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,68</td>
+<td style="text-align: right;">83,8%</td>
+<td style="text-align: right;">81,4%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Comandante</td>
+<td>Sin forzar fichas</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,53</td>
+<td style="text-align: right;">68,0%</td>
+<td style="text-align: right;">60,1%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Ramp y fixing</td>
+<td>Sin forzar fichas</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,62</td>
+<td style="text-align: right;">81,4%</td>
+<td style="text-align: right;">78,4%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Recursos</td>
+<td>Sin forzar fichas</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,59</td>
+<td style="text-align: right;">78,7%</td>
+<td style="text-align: right;">75,8%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Bombas</td>
+<td>Sin forzar fichas</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,65</td>
+<td style="text-align: right;">78,8%</td>
+<td style="text-align: right;">74,2%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Forzar fichas</td>
+<td>Sin forzar fichas</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,53</td>
+<td style="text-align: right;">78,0%</td>
+<td style="text-align: right;">75,4%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Sin forzar fichas</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,65</td>
+<td style="text-align: right;">91,5%</td>
+<td style="text-align: right;">90,5%</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>U</td>
+<td>Sin forzar fichas</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,66</td>
+<td style="text-align: right;">89,2%</td>
+<td style="text-align: right;">87,1%</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Sin forzar fichas</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,69</td>
+<td style="text-align: right;">84,0%</td>
+<td style="text-align: right;">82,3%</td>
+<td style="text-align: right;">99,7%</td>
+</tr>
+<tr>
+<td>R</td>
+<td>Sin forzar fichas</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,63</td>
+<td style="text-align: right;">92,7%</td>
+<td style="text-align: right;">91,0%</td>
+<td style="text-align: right;">99,7%</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Sin forzar fichas</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,69</td>
+<td style="text-align: right;">86,1%</td>
+<td style="text-align: right;">84,4%</td>
+<td style="text-align: right;">99,7%</td>
+</tr>
+<tr>
+<td>Adaptar</td>
+<td>Disputa</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,69</td>
+<td style="text-align: right;">85,8%</td>
+<td style="text-align: right;">83,9%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Disputa</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,68</td>
+<td style="text-align: right;">91,4%</td>
+<td style="text-align: right;">90,5%</td>
+<td style="text-align: right;">99,7%</td>
+</tr>
+<tr>
+<td>U</td>
+<td>Disputa</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,70</td>
+<td style="text-align: right;">88,0%</td>
+<td style="text-align: right;">86,1%</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Disputa</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,59</td>
+<td style="text-align: right;">73,8%</td>
+<td style="text-align: right;">71,0%</td>
+<td style="text-align: right;">98,8%</td>
+</tr>
+<tr>
+<td>R</td>
+<td>Disputa</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,65</td>
+<td style="text-align: right;">91,9%</td>
+<td style="text-align: right;">90,3%</td>
+<td style="text-align: right;">99,6%</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Disputa</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,73</td>
+<td style="text-align: right;">85,7%</td>
+<td style="text-align: right;">84,3%</td>
+<td style="text-align: right;">99,6%</td>
+</tr>
+<tr>
+<td>Adaptar</td>
+<td>Solo adaptativos</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,64</td>
+<td style="text-align: right;">79,8%</td>
+<td style="text-align: right;">76,7%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Solo adaptativos</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,68</td>
+<td style="text-align: right;">90,7%</td>
+<td style="text-align: right;">89,6%</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>U</td>
+<td>Solo adaptativos</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,67</td>
+<td style="text-align: right;">85,7%</td>
+<td style="text-align: right;">83,0%</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Solo adaptativos</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,68</td>
+<td style="text-align: right;">79,7%</td>
+<td style="text-align: right;">77,7%</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>R</td>
+<td>Solo adaptativos</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,67</td>
+<td style="text-align: right;">92,8%</td>
+<td style="text-align: right;">91,4%</td>
+<td style="text-align: right;">99,9%</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Solo adaptativos</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,68</td>
+<td style="text-align: right;">81,6%</td>
+<td style="text-align: right;">79,1%</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>Adaptar</td>
+<td>Ruido</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,62</td>
+<td style="text-align: right;">79,9%</td>
+<td style="text-align: right;">77,6%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Potencia</td>
+<td>Ruido</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,36</td>
+<td style="text-align: right;">39,2%</td>
+<td style="text-align: right;">1,8%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Fijar pronto</td>
+<td>Ruido</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,64</td>
+<td style="text-align: right;">84,0%</td>
+<td style="text-align: right;">81,8%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Abierto 1</td>
+<td>Ruido</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,60</td>
+<td style="text-align: right;">74,3%</td>
+<td style="text-align: right;">71,6%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Comandante</td>
+<td>Ruido</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,51</td>
+<td style="text-align: right;">61,5%</td>
+<td style="text-align: right;">53,0%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Ramp y fixing</td>
+<td>Ruido</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,61</td>
+<td style="text-align: right;">77,6%</td>
+<td style="text-align: right;">74,7%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Recursos</td>
+<td>Ruido</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,59</td>
+<td style="text-align: right;">76,5%</td>
+<td style="text-align: right;">71,6%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Bombas</td>
+<td>Ruido</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,62</td>
+<td style="text-align: right;">72,8%</td>
+<td style="text-align: right;">68,4%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Ruido</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,60</td>
+<td style="text-align: right;">85,5%</td>
+<td style="text-align: right;">84,2%</td>
+<td style="text-align: right;">99,6%</td>
+</tr>
+<tr>
+<td>U</td>
+<td>Ruido</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,62</td>
+<td style="text-align: right;">84,0%</td>
+<td style="text-align: right;">81,2%</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Ruido</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,66</td>
+<td style="text-align: right;">79,5%</td>
+<td style="text-align: right;">76,9%</td>
+<td style="text-align: right;">99,8%</td>
+</tr>
+<tr>
+<td>R</td>
+<td>Ruido</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,57</td>
+<td style="text-align: right;">87,0%</td>
+<td style="text-align: right;">85,3%</td>
+<td style="text-align: right;">99,7%</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Ruido</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,65</td>
+<td style="text-align: right;">80,7%</td>
+<td style="text-align: right;">78,4%</td>
+<td style="text-align: right;">99,7%</td>
+</tr>
+<tr>
+<td>Adaptar</td>
+<td>Alternativa</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,63</td>
+<td style="text-align: right;">84,5%</td>
+<td style="text-align: right;">82,5%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Potencia</td>
+<td>Alternativa</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,50</td>
+<td style="text-align: right;">46,4%</td>
+<td style="text-align: right;">4,8%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Fijar pronto</td>
+<td>Alternativa</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,63</td>
+<td style="text-align: right;">86,8%</td>
+<td style="text-align: right;">85,3%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Abierto 1</td>
+<td>Alternativa</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,64</td>
+<td style="text-align: right;">82,8%</td>
+<td style="text-align: right;">81,2%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Comandante</td>
+<td>Alternativa</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,50</td>
+<td style="text-align: right;">64,9%</td>
+<td style="text-align: right;">58,0%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Ramp y fixing</td>
+<td>Alternativa</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,58</td>
+<td style="text-align: right;">80,7%</td>
+<td style="text-align: right;">78,4%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Recursos</td>
+<td>Alternativa</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,56</td>
+<td style="text-align: right;">77,9%</td>
+<td style="text-align: right;">75,0%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Bombas</td>
+<td>Alternativa</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,62</td>
+<td style="text-align: right;">77,7%</td>
+<td style="text-align: right;">74,3%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Alternativa</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,61</td>
+<td style="text-align: right;">89,1%</td>
+<td style="text-align: right;">88,1%</td>
+<td style="text-align: right;">99,4%</td>
+</tr>
+<tr>
+<td>U</td>
+<td>Alternativa</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,62</td>
+<td style="text-align: right;">87,7%</td>
+<td style="text-align: right;">85,8%</td>
+<td style="text-align: right;">99,7%</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Alternativa</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,66</td>
+<td style="text-align: right;">83,7%</td>
+<td style="text-align: right;">81,9%</td>
+<td style="text-align: right;">99,9%</td>
+</tr>
+<tr>
+<td>R</td>
+<td>Alternativa</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,58</td>
+<td style="text-align: right;">91,0%</td>
+<td style="text-align: right;">89,7%</td>
+<td style="text-align: right;">99,7%</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Alternativa</td>
+<td style="text-align: right;">3072</td>
+<td style="text-align: right;">6,65</td>
+<td style="text-align: right;">85,2%</td>
+<td style="text-align: right;">84,0%</td>
+<td style="text-align: right;">99,7%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="que-se-mide">Qué se mide</h2>
+<ul>
+<li>Cada núcleo tiene 36 plazas de hechizo contando comandantes, con huecos vacíos a cero. Las 24 tierras restantes son un supuesto de construcción. El fixing incluye las tierras compatibles drafteadas etiquetadas así y los hechizos del núcleo con ese rol. Las tierras no reciben nota dentro de las 36. <strong>Jugables</strong> cuenta todos los hechizos de nota ≥5 de la identidad elegida, incluso excedentes.</li>
+<li><strong>Estructura</strong> exige 36 jugables, en el núcleo ≥11 criaturas, ≥7 cartas de valor de maná ≤3, ≥2 interacciones o barridos y ≥3 marcas sumadas de aceleración y recursos (robo, motor o recursión). Fijación mínima de cuatro cartas por color adicional a partir del tercero. Es un filtro de diagnóstico deliberadamente exigente, sesgado contra control sin criaturas, y no verifica fuentes concretas ni costes dobles.</li>
+<li>El constructor prueba las diez parejas de colores con emblemas si faltan comandantes, todas las cartas elegibles de dos o más colores y los pares con partner genérico o partner with recíproco que cubran al menos dos colores. Por construcción no explota excepciones Rulebreaker, ni salpicaduras por vías exóticas. Deja fuera del núcleo tierras, conspiraciones y la carta prohibida como parte del mazo inicial. Busca la mejor suma de notas de las 36 cartas, con bono por comandante de 2 + 0,4 × nota, y descuento de 3 por fuente de fixing ausente a partir del tercer color. La media publicada excluye bono y descuento.</li>
+<li>La política adaptable valora recursos ya adquiridos y señales de cartas buenas que pasan entre las rondas 3 y 8 de cada sobre. Tras los primeros picks penaliza progresivamente las cartas que no entran en sus dos colores. <strong>Fijar pronto</strong> fija su color principal tras el primer par y la pareja tras cuatro. <strong>Abierto 1</strong> apenas penaliza salirse durante el primer sobre. <strong>Potencia</strong> toma las mejores notas de biblioteca sin atender al color, un extremo de referencia. Se comparan prioridades por aceleración/fixing, motores, comandantes, bombas, sinergia según las etiquetas más adquiridas, fichas y precio con prima logarítmica si se dispone de precios. En cada paso se toman juntas las dos mayores utilidades, sin búsqueda exhaustiva de combos.</li>
+<li>Los otros siete asientos se sortean con reemplazo entre los primeros 16 perfiles, excluidas las parejas fijas. Forzar fichas concede una prima de dos puntos que puede sesgar la oferta de cuerpos que generan fichas. Es un supuesto experimental, sin evidencia sobre la frecuencia de esos perfiles en tu mesa. Tres rondas de 20, dos cartas por turno, izquierda, derecha e izquierda, ocho jugadores, una vuelta completa y dos selecciones adicionales por sobre. <a href="https://magic.wizards.com/en/news/feature/mystery-booster-commander-edition-release-notes">Reglas oficiales de Commander Draft</a> y <a href="https://magic.wizards.com/en/news/feature/whats-inside-mystery-booster-commander-edition">contenido de sobres</a>.</li>
+<li>En acceso.csv se estima por impresión en el asiento adaptable la probabilidad de abrir en tres sobres, aparecer en 24, ver en algún turno y elegir al menos una vez. Ver equivale a poder elegir legalmente, aunque compita por uno de los dos picks. «Recibida» y «elegida con pase» restringen la medición a sobres abiertos por otros (selecciones 2–8, antes de vueltas). Las repeticiones se cuentan solo una vez por draft e impresión. Con 9.216 mesas, las impresiones raras pueden tener muy pocos casos. Cero observaciones no implica imposibilidad.</li>
+<li>En la mesa mixta, la diferencia absoluta máxima entre mitades de cada política fue de 0.017 puntos de nota y 1,5% de suficiencia. Semiancho máximo del intervalo Monte Carlo aproximado al 95 % para alcanzar 36 de 1,0%. El sesgo de las valoraciones, estrategias y colación puede ser mayor.</li>
+<li>Reproducible desde el directorio mbc con Python y NumPy 2.5.5. Ejecutar python sim/draft.py con los parámetros registrados en run.json. Los archivos estrategias.csv, acceso.csv e identidades.csv permiten comprobar resultados con más detalle.</li>
+</ul>
+<div class="next"><a href="modelo.html">← Sobres</a><a href="sensitivity.html">Sensibilidad →</a></div></article></main>
+<footer><span>Mystery Booster Commander Edition · 13 dic 2026</span><a href="datos.html">Datos y método</a><span>Draft Atlas is unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. © Wizards of the Coast LLC.</span></footer><script src="study.js"></script></body></html>

@@ -1,0 +1,219 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101c29"><title>Colores · Draft Atlas MBC</title><link rel="icon" href="../compass.svg"><link rel="stylesheet" href="study.css"></head><body>
+<header><div><a href="index.html"><img width="30" height="30" alt="" src="../compass.svg"> Draft Atlas</a><a href="../">← Buscar cartas</a></div></header>
+<main><nav aria-label="Estudio"><a href="index.html">Decisiones rápidas</a><a href="colores.html" aria-current="page">Colores</a><a href="parejas.html">Combinaciones</a><a href="commanders.html">Comandantes</a><a href="arquetipos.html">Arquetipos</a><a href="combos.html">Combos</a><a href="mana.html">Mazos y maná</a><a href="reglas.html">Reglas</a><a href="modelo.html">Sobres</a><a href="sim.html">Simulación</a><a href="sensitivity.html">Sensibilidad</a><a href="catalog.html">Catálogo</a><a href="audit.html">Auditoría</a><a href="datos.html">Descargas</a></nav><article><p class="eyebrow">MBC · Colores · 02 / 14</p><h1 id="negro-y-verde-empatan-en-la-practica">Negro y verde empatan en la práctica</h1>
+<p><strong>Daría a negro el desempate entre picks equivalentes y elegiría verde como base de maná.</strong> El negro compensa los intercambios mediante recursión y genera más picks premium. El verde tiene el mayor porcentaje jugable, la mejor media de primer pick y un acceso a aceleración que ningún otro color se acerca a igualar. Una carta realmente superior o dos buenos pases consecutivos pesan más que esta preferencia.</p>
+<h2 id="como-cambia-el-orden-segun-la-pregunta">Cómo cambia el orden según la pregunta</h2>
+<div aria-label="Tabla desplazable" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Objetivo</th>
+<th>Orden orientativo</th>
+<th>Qué lo determina</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="text">Calidad general tras priorizar un color</td>
+<td>B, G, U, W, R</td>
+<td class="text">Nota del núcleo de 36 en mesa mixta. Solo 0,061 puntos del primero al último.</td>
+</tr>
+<tr>
+<td>Primer pick flexible</td>
+<td>G, B, U, R, W</td>
+<td class="text">Nota temprana ponderada por aparición. G 6,33 y B 6,23.</td>
+</tr>
+<tr>
+<td>Color principal</td>
+<td>G, B, U, R, W</td>
+<td class="text">Porcentaje jugable de su identidad y acceso a costes exigentes.</td>
+</tr>
+<tr>
+<td class="text">Segundo color para mejorar la calidad</td>
+<td>B, G, U, W, R</td>
+<td class="text">Media de las cuatro políticas bicolor que contienen cada color. Es un indicador indirecto, no una simulación del momento de entrada.</td>
+</tr>
+<tr>
+<td>Monocolor si te empeñas</td>
+<td>R, W, U, G, B</td>
+<td class="text">Frecuencia de 36 jugables con al menos un comandante del color, usando una preferencia extrema.</td>
+</tr>
+<tr>
+<td class="text">Tres rivales comprometidos al mismo color</td>
+<td>B y G, U, W, R</td>
+<td class="text">Nota media en disputa. Si priorizas alcanzar 36, U y R resisten algo mejor.</td>
+</tr>
+<tr>
+<td>Consistencia de cantidad</td>
+<td>R, W, U, G, B</td>
+<td class="text">Probabilidad de alcanzar 36 jugables en la mesa mixta.</td>
+</tr>
+<tr>
+<td>Techo</td>
+<td>B, G y U, W, R</td>
+<td class="text">Percentil 90 de la nota del núcleo. B alcanza 7,01. G y U rondan 6,99.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="oferta-real">Oferta real</h2>
+<p>Identidad monocolor exacta en cualquier plaza, sin incoloras compartidas, tierras ni cartas externas a las 60. La media, mediana, desviación típica y porcentaje de jugables ponderan las probabilidades del sobre. Premium significa nota de biblioteca ≥8. Común e infrecuente se refieren a la impresión catalogada.</p>
+<div aria-label="Tabla desplazable" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Color</th>
+<th style="text-align: right;">Media</th>
+<th style="text-align: right;">Mediana</th>
+<th style="text-align: right;">Desv.</th>
+<th style="text-align: right;">Jugable</th>
+<th style="text-align: right;">Premium</th>
+<th style="text-align: right;">Premium por mesa</th>
+<th style="text-align: right;">Común</th>
+<th style="text-align: right;">Infrecuente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verde</td>
+<td style="text-align: right;">6,22</td>
+<td style="text-align: right;">6,5</td>
+<td style="text-align: right;">1,25</td>
+<td style="text-align: right;">86,1 %</td>
+<td style="text-align: right;">10,5 %</td>
+<td style="text-align: right;">8,65</td>
+<td style="text-align: right;">5,89</td>
+<td style="text-align: right;">6,32</td>
+</tr>
+<tr>
+<td>Negro</td>
+<td style="text-align: right;">6,17</td>
+<td style="text-align: right;">6,5</td>
+<td style="text-align: right;">1,47</td>
+<td style="text-align: right;">82,6 %</td>
+<td style="text-align: right;">13,1 %</td>
+<td style="text-align: right;">10,88</td>
+<td style="text-align: right;">5,84</td>
+<td style="text-align: right;">6,37</td>
+</tr>
+<tr>
+<td>Azul</td>
+<td style="text-align: right;">5,90</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1,38</td>
+<td style="text-align: right;">80,2 %</td>
+<td style="text-align: right;">10,1 %</td>
+<td style="text-align: right;">8,64</td>
+<td style="text-align: right;">5,61</td>
+<td style="text-align: right;">6,10</td>
+</tr>
+<tr>
+<td>Blanco</td>
+<td style="text-align: right;">5,61</td>
+<td style="text-align: right;">5,5</td>
+<td style="text-align: right;">1,39</td>
+<td style="text-align: right;">72,4 %</td>
+<td style="text-align: right;">6,2 %</td>
+<td style="text-align: right;">5,12</td>
+<td style="text-align: right;">5,24</td>
+<td style="text-align: right;">5,63</td>
+</tr>
+<tr>
+<td>Rojo</td>
+<td style="text-align: right;">5,60</td>
+<td style="text-align: right;">5,5</td>
+<td style="text-align: right;">1,34</td>
+<td style="text-align: right;">73,8 %</td>
+<td style="text-align: right;">4,6 %</td>
+<td style="text-align: right;">3,86</td>
+<td style="text-align: right;">5,21</td>
+<td style="text-align: right;">5,73</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si restringimos el análisis a las quince plazas fijas de color, <strong>negro adelanta a verde</strong>, 6,15 frente a 6,13. Con pesos alternativos en todas las plazas se conservan las medias en orden G 6,19, B 6,14, U 5,87, W 5,58 y R 5,55. La dirección del pequeño margen entre los dos primeros depende del universo elegido. En las plazas fijas se esperan 7,64 premium de negro por mesa, 5,63 de azul, 4,63 de verde, 1,41 de blanco y 1,21 de rojo.</p>
+<h2 id="lo-que-aporta-cada-color">Lo que aporta cada color</h2>
+<p>Copias esperadas en 24 sobres de cartas jugables de esa identidad exacta. Las funciones incluyen tierras útiles cuando procede y pueden solaparse. Interacción incluye respuestas condicionales y contrahechizos. No todas las cartas marcadas como barrido limpian criaturas grandes.</p>
+<div aria-label="Tabla desplazable" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Color</th>
+<th style="text-align: right;">Ramp</th>
+<th style="text-align: right;">Fijación</th>
+<th style="text-align: right;">Robo</th>
+<th style="text-align: right;">Interacción</th>
+<th style="text-align: right;">Barridos</th>
+<th style="text-align: right;">Recuperación</th>
+<th style="text-align: right;">Cierres</th>
+<th style="text-align: right;">Mando ≥8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blanco</td>
+<td style="text-align: right;">0,8</td>
+<td style="text-align: right;">1,0</td>
+<td style="text-align: right;">2,6</td>
+<td style="text-align: right;">14,1</td>
+<td style="text-align: right;">0,6</td>
+<td style="text-align: right;">3,0</td>
+<td style="text-align: right;">5,6</td>
+<td style="text-align: right;">2,4</td>
+</tr>
+<tr>
+<td>Azul</td>
+<td style="text-align: right;">3,2</td>
+<td style="text-align: right;">1,4</td>
+<td style="text-align: right;">14,7</td>
+<td style="text-align: right;">11,4</td>
+<td style="text-align: right;">0,2</td>
+<td style="text-align: right;">0,8</td>
+<td style="text-align: right;">3,2</td>
+<td style="text-align: right;">3,4</td>
+</tr>
+<tr>
+<td>Negro</td>
+<td style="text-align: right;">3,6</td>
+<td style="text-align: right;">1,4</td>
+<td style="text-align: right;">10,1</td>
+<td style="text-align: right;">17,3</td>
+<td style="text-align: right;">3,6</td>
+<td style="text-align: right;">8,2</td>
+<td style="text-align: right;">5,0</td>
+<td style="text-align: right;">4,2</td>
+</tr>
+<tr>
+<td>Rojo</td>
+<td style="text-align: right;">6,7</td>
+<td style="text-align: right;">3,4</td>
+<td style="text-align: right;">3,6</td>
+<td style="text-align: right;">20,1</td>
+<td style="text-align: right;">3,5</td>
+<td style="text-align: right;">0,8</td>
+<td style="text-align: right;">12,3</td>
+<td style="text-align: right;">3,4</td>
+</tr>
+<tr>
+<td>Verde</td>
+<td style="text-align: right;">16,3</td>
+<td style="text-align: right;">9,1</td>
+<td style="text-align: right;">4,8</td>
+<td style="text-align: right;">11,1</td>
+<td style="text-align: right;">0,2</td>
+<td style="text-align: right;">2,0</td>
+<td style="text-align: right;">9,1</td>
+<td style="text-align: right;">4,8</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Negro.</strong> Entre Syphon Mind, Morbid Opportunist y Hollow Marauder hay formas de ganar recursos con varios rivales. Recuperar una criatura tras un barrido es mucho más fácil. Sus 8,2 cartas de recursión por mesa contrastan con 0,8 de azul y de rojo. Falta maná eficiente para aprovecharlas todas. Los costes dobles y la devoción favorecen negro principal.</li>
+<li><strong>Verde.</strong> Las 14,3 aceleraciones tempranas jugables por mesa son la razón para abrir esta vía. Reserva picks de la otra mitad para responder a motores de criaturas y recargar la mano. Sobrevive mejor a limpiezas con búsqueda de tierras que con varios elfos a la vez. Un acelerador y una amenaza en el mismo pick reduce la dependencia de lo que vuelva.</li>
+<li><strong>Azul.</strong> Lidera el robo directo y permite ganar la corona o reutilizar entradas. Su problema es cerrar. Si el primer sobre da robo sin amenazas, necesita remate de otro color o comandante que convierta cartas en mesa. Protege el turno decisivo con el contrahechizo, evita gastar tres cartas en tres rivales distintos.</li>
+<li><strong>Rojo.</strong> Aporta más interacción y cierres, pero parte de ese daño no mata gigantes. Las 12,3 opciones de cierre incluyen efectos condicionados a atacar o conservar cuerpos. Busca recarga recurrente o robo impulsivo aprovechable antes de sumar más daño. Si llega abierto, es el color más fácil de seguir recibiendo tarde.</li>
+<li><strong>Blanco.</strong> Destaca en protección, 8,7 por mesa, y material de fichas, 12,9. Tiene pocos efectos de robo o aceleración en su identidad pura. Un comandante como God-Eternal Oketra puede compensar ambas carencias de presión sostenida. Guarda una reconstrucción o protección para evitar perder todos los cuerpos.</li>
+</ul>
+<h2 id="senales-y-monocolor">Señales y monocolor</h2>
+<p>Con prioridad fija de un color y segundo color libre, las últimas cuatro selecciones dobles de cada sobre proporcionan de media <strong>5,96 jugables rojas, 5,45 blancas, 4,45 azules, 3,32 verdes o 2,96 negras</strong> de esa identidad exacta por draft. Las verdes tardías tienen la mejor nota media (5,05). El valor de esta lectura depende de los perfiles de los otros siete jugadores. Ante siete rivales adaptativos, blanco pasa a encabezar por muy poco la nota media de priorizar un color. No hay un orden invariable.</p>
+<p>En otro ensayo, se dio una bonificación extrema de seis puntos a cartas legales en un solo color y se mantuvo su preferencia desde el inicio. En 3.072 mesas por color, exigir 36 hechizos de biblioteca con nota ≥5, incluyendo el que podría ejercer de comandante, y al menos un comandante de ese color con nota de mando ≥5 dio rojo 48,7 %, blanco 41,0 %, azul 35,9 %, verde 24,6 % y negro 19,5 %. No exige que el comandante haya obtenido ambas notas a la vez. Es un diagnóstico de disponibilidad. Un mazo con 25 tierras o algún filler sigue siendo legal. <strong>El emblema hace innecesario asumir esta penalización como plan base.</strong></p>
+<p>Una prueba práctica de flexibilidad es el porcentaje de jugables con dos o más etiquetas de arquetipo. Oscila entre el 76 % azul y el 87 % blanco. Varias etiquetas amplias pueden cubrir la misma función. Para decidir un cambio busca dos piezas independientes que hagan falta al mazo nuevo, no solo el solapamiento de etiquetas.</p>
+<p><a href="sim.html">Simulación y competencia por color</a> · <a href="sensitivity.html">Diferencias de criterio entre evaluadores</a> · <a href="parejas.html">Comparar parejas</a></p>
+<div class="next"><a href="index.html">← Decisiones rápidas</a><a href="parejas.html">Combinaciones →</a></div></article></main>
+<footer><span>Mystery Booster Commander Edition · 13 dic 2026</span><a href="datos.html">Datos y método</a><span>Draft Atlas is unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. © Wizards of the Coast LLC.</span></footer><script src="study.js"></script></body></html>

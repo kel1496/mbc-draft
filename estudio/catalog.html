@@ -1,0 +1,261 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101c29"><title>Catálogo · Draft Atlas MBC</title><link rel="icon" href="../compass.svg"><link rel="stylesheet" href="study.css"></head><body>
+<header><div><a href="index.html"><img width="30" height="30" alt="" src="../compass.svg"> Draft Atlas</a><a href="../">← Buscar cartas</a></div></header>
+<main><nav aria-label="Estudio"><a href="index.html">Decisiones rápidas</a><a href="colores.html">Colores</a><a href="parejas.html">Combinaciones</a><a href="commanders.html">Comandantes</a><a href="arquetipos.html">Arquetipos</a><a href="combos.html">Combos</a><a href="mana.html">Mazos y maná</a><a href="reglas.html">Reglas</a><a href="modelo.html">Sobres</a><a href="sim.html">Simulación</a><a href="sensitivity.html">Sensibilidad</a><a href="catalog.html" aria-current="page">Catálogo</a><a href="audit.html">Auditoría</a><a href="datos.html">Descargas</a></nav><article><p class="eyebrow">MBC · Catálogo · 12 / 14</p><h1 id="que-entra-en-el-sobre">Qué entra en el sobre</h1>
+<p>La lista de <a href="https://magic.wizards.com/en/news/feature/whats-inside-mystery-booster-commander-edition">Wizards</a> y los rangos de las <a href="https://magic.wizards.com/en/news/feature/mystery-booster-commander-edition-release-notes">notas del producto</a> permiten identificar <strong>2.347 nombres, 2.347 Oracle IDs y 2.347 IDs de impresión</strong>. No hay un mismo nombre dividido entre dos slots. Cada referencia corresponde a una impresión de catálogo, aunque pueda proceder de un producto anterior o tener ambos acabados. Un sobre entrega veinte cartas. La tabla distingue población de cada slot y número que llega al sobre.</p>
+<div aria-label="Tabla desplazable" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th style="text-align: right;">Nombres</th>
+<th style="text-align: right;">En un sobre</th>
+<th style="text-align: right;">Comandantes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blanco</td>
+<td style="text-align: right;">358</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Azul</td>
+<td style="text-align: right;">358</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Negro</td>
+<td style="text-align: right;">358</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Rojo</td>
+<td style="text-align: right;">358</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Verde</td>
+<td style="text-align: right;">358</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Comodín</td>
+<td style="text-align: right;">111</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Comandante reimpreso</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">121</td>
+</tr>
+<tr>
+<td>Marco Future Sight</td>
+<td style="text-align: right;">134</td>
+<td style="text-align: right;">0 o 1</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Playtest</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td>Comandante nuevo en papel</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr>
+<td>Alchemy con bellota</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0 o 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Future Sight y bellota se excluyen entre sí. Las 121 cartas de prueba proceden de MB2. Scryfall identifica otras 124 de MB2 con marco Future Sight. Además hay 2.022 referencias de The List (PLST), 60 comandantes MBC números 1–60, diez bellotas MBC números 61–70 y diez marcos Future Sight MBC números 71–80. Buscar solo MBC oculta 2.267 de las 2.347 cartas. Tsagan, Raider Warlord es la adaptación sin bellota de Alchemy entre los 60, las otras 59 son nuevas. Las cifras se refieren a catálogo, sin contar básicos que se pueden añadir al construir.</p>
+<p><strong>Acabados.</strong> Según <a href="https://mtgjson.com/api/v5/MBC.json">MTGJSON</a> y el catálogo, 121 Future Sight admiten ambos acabados y 13 solo foil. Los 60 comandantes nuevos admiten ambos. Si se modela PLST solo normal y bellotas solo foil, son 2.528 combinaciones de impresión y acabado. Los dos acabados de una carta se agrupan para puntuar y modelar su aparición. Los metadatos de Scryfall agregan acabados disponibles en más productos. Las siete PLST con ambos acabados en Scryfall no implican siete foil en estos sobres.</p>
+<h2 id="auditoria-de-correspondencias">Auditoría de correspondencias</h2>
+<p>Se extrajeron las siete tablas y dos listas oficiales en orden editorial. El <a href="https://scryfall.com/docs/api/bulk-data">bulk de cartas de Scryfall</a> del 2026-12-13 se filtró por MBC, MB2 y PLST, cotejando nombre completo o primera cara y código original, normalizando puntuación, diacríticos y guiones. Los grupos MBC 1–70 se identifican por colección, número y notas oficiales. En cartas de dos caras se guardan las dos y se combinan sus textos para la búsqueda. Los nombres, identificadores, imagen, coste, valor de maná, identidad y texto de reglas se conservan por impresión. Puede haber texto vacío en criaturas sin habilidades y coste vacío en tierras. Las cartas de prueba no tienen fuerza normativa de Oracle para formatos construidos. <a href="https://magic.wizards.com/en/news/feature/mystery-booster-2-release-notes">Wrenn and One</a> ocupa la jugada de tierra y también es planeswalker.</p>
+<p>El puente entre UUID de MTGJSON y Scryfall cruza <a href="https://mtgjson.com/api/v5/PLST.json">PLST</a>, <a href="https://mtgjson.com/api/v5/MB2.json">MB2</a> y <a href="https://mtgjson.com/api/v5/MBC.json">MBC</a>. Todas las referencias cruzadas coinciden con el grupo oficial. Hay 1 omisión en esa colación, Essence of Ajani, incorporada por figurar en la lista de Wizards. Se excluye Rafiq of the Many PLST ALA-250, que comparte fecha de lanzamiento con MBC en Scryfall pero no figura en las listas de Wizards ni en esas hojas de MTGJSON. Exhaustion, Ancient Craving y Pillaging Horde figuran como raras en la impresión de Scryfall aunque ocupan slots de color. Se conserva la rareza de impresión y se respeta el grupo oficial para la frecuencia.</p>
+<p>Todas las cartas tienen imagen e ID. El bulk carece de ID Cardmarket en 8 casos antes del cruce independiente con la guía del mercado. El catálogo no usa precios. Hay 23 discrepancias de código original. El nombre quedó resuelto con la hoja de MTGJSON en todos los casos, sin atribuir a Wizards la identificación exacta de arte y variante física. Estas referencias requieren comparar el sello y la imagen antes de valorar una carta física.</p>
+<div aria-label="Tabla desplazable" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Carta</th>
+<th>Código Wizards</th>
+<th>Referencia PLST de la hoja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Angel of Light</td>
+<td>MB2</td>
+<td>ME2-3</td>
+</tr>
+<tr>
+<td>Felidar Umbra</td>
+<td>PC2</td>
+<td>PCA-6</td>
+</tr>
+<tr>
+<td>Nyx-Fleece Ram</td>
+<td>J25</td>
+<td>A25-26</td>
+</tr>
+<tr>
+<td>Release the Dogs</td>
+<td>M21</td>
+<td>JMP-4</td>
+</tr>
+<tr>
+<td>Scars of the Veteran</td>
+<td>ALL</td>
+<td>CST-16</td>
+</tr>
+<tr>
+<td>Supply Runners</td>
+<td>M21</td>
+<td>JMP-7</td>
+</tr>
+<tr>
+<td>Apprentice Wizard</td>
+<td>DRK</td>
+<td>2XM-40</td>
+</tr>
+<tr>
+<td>Errant Ephemeron</td>
+<td>DD3</td>
+<td>DD2-20</td>
+</tr>
+<tr>
+<td>Invisible Stalker</td>
+<td>ZNR</td>
+<td>ZNC-27</td>
+</tr>
+<tr>
+<td>Reality Shift</td>
+<td>NEO</td>
+<td>NEC-95</td>
+</tr>
+<tr>
+<td>Slip Out the Back</td>
+<td>MKM</td>
+<td>CLU-99</td>
+</tr>
+<tr>
+<td class="text">Foulmire Knight // Profane Insight</td>
+<td>MOM</td>
+<td>MOC-249</td>
+</tr>
+<tr>
+<td>Wicked Pact</td>
+<td>MB2</td>
+<td>ME4-102</td>
+</tr>
+<tr>
+<td>Blood Frenzy</td>
+<td>MB2</td>
+<td>TMP-164</td>
+</tr>
+<tr>
+<td>Forked Lightning</td>
+<td>MB2</td>
+<td>ME3-100</td>
+</tr>
+<tr>
+<td>Impulsive Pilferer</td>
+<td>OTJ</td>
+<td>OTC-171</td>
+</tr>
+<tr>
+<td>Strike It Rich</td>
+<td>MH3</td>
+<td>H2R-12</td>
+</tr>
+<tr>
+<td>Volcanic Torrent</td>
+<td>OTJ</td>
+<td>OTC-184</td>
+</tr>
+<tr>
+<td>Elvish Harbinger</td>
+<td>EVG</td>
+<td>DD1-4</td>
+</tr>
+<tr>
+<td>Loyal Guardian</td>
+<td>NEO</td>
+<td>NEC-121</td>
+</tr>
+<tr>
+<td>Moment's Peace</td>
+<td>MB2</td>
+<td>TD0-A80</td>
+</tr>
+<tr>
+<td>Greensleeves, Maro-Sorcerer</td>
+<td>DMU</td>
+<td>DMC-27</td>
+</tr>
+<tr>
+<td>Kira, Great Glass-Spinner</td>
+<td>M21</td>
+<td>JMP-154</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="casos-con-mas-de-una-variante-del-mismo-codigo">Casos con más de una variante del mismo código</h3>
+<div aria-label="Tabla desplazable" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Carta</th>
+<th>Candidatas</th>
+<th>Selección por MTGJSON</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Daxos, Blessed by the Sun</td>
+<td>THB-258, THB-9</td>
+<td>THB-9</td>
+</tr>
+<tr>
+<td>Liliana's Devotee</td>
+<td>M21-109, M21-298</td>
+<td>M21-109</td>
+</tr>
+<tr>
+<td>Anax, Hardened in the Forge</td>
+<td>THB-125, THB-264</td>
+<td>THB-125</td>
+</tr>
+<tr>
+<td>Grizzly Fate</td>
+<td>JUD-119, JUD-119†</td>
+<td>JUD-119</td>
+</tr>
+<tr>
+<td>Phantom Centaur</td>
+<td>JUD-127, JUD-127†</td>
+<td>JUD-127</td>
+</tr>
+<tr>
+<td>Orvar, the All-Form</td>
+<td>KHM-305, KHM-70</td>
+<td>KHM-305</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="elegibilidad">Elegibilidad</h2>
+<p>Se han identificado 256 comandantes. Además de las criaturas legendarias se aplican las reglas 903.3 y 903.3a a vehículos legendarios como Dragon's Smile y a cartas con permiso expreso, entre ellas Ashaya's Enduring Bond. Se considera la cara frontal y no se convierte automáticamente a los planeswalkers en comandantes. <a href="https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.pdf">Reglas completas de 6 de noviembre de 2026</a> y <a href="https://magic.wizards.com/en/news/feature/mystery-booster-commander-edition-release-notes">notas de MBC</a>.</p>
+<p>Para la excepción de MBC se aplica el significado de 702.124n. Partner with conserva su compañero específico. Los siete comandantes con Choose a Background se modelan eligiendo el partner genérico concedido por MBC, de acuerdo con 702.124g. No se combinan dos habilidades ni se admiten tres comandantes. La regla 702.124k restringe la alternativa que usa Background y contiene una frase que, leída de forma aislada, podría excluir esas parejas. Esta interacción concreta no tiene ejemplo en las notas de MBC. Si el juez adopta la lectura restrictiva, excluye las filas de parejas marcadas Background. No hay encantamientos Background en la lista. La regla 903.13f menciona Commander Masters y el permiso específico de este draft procede de las notas del producto.</p>
+<div class="next"><a href="sensitivity.html">← Sensibilidad</a><a href="audit.html">Auditoría →</a></div></article></main>
+<footer><span>Mystery Booster Commander Edition · 13 dic 2026</span><a href="datos.html">Datos y método</a><span>Draft Atlas is unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. © Wizards of the Coast LLC.</span></footer><script src="study.js"></script></body></html>

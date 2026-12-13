@@ -1,0 +1,55 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101c29"><title>Auditoría · Draft Atlas MBC</title><link rel="icon" href="../compass.svg"><link rel="stylesheet" href="study.css"></head><body>
+<header><div><a href="index.html"><img width="30" height="30" alt="" src="../compass.svg"> Draft Atlas</a><a href="../">← Buscar cartas</a></div></header>
+<main><nav aria-label="Estudio"><a href="index.html">Decisiones rápidas</a><a href="colores.html">Colores</a><a href="parejas.html">Combinaciones</a><a href="commanders.html">Comandantes</a><a href="arquetipos.html">Arquetipos</a><a href="combos.html">Combos</a><a href="mana.html">Mazos y maná</a><a href="reglas.html">Reglas</a><a href="modelo.html">Sobres</a><a href="sim.html">Simulación</a><a href="sensitivity.html">Sensibilidad</a><a href="catalog.html">Catálogo</a><a href="audit.html" aria-current="page">Auditoría</a><a href="datos.html">Descargas</a></nav><article><p class="eyebrow">MBC · Auditoría · 13 / 14</p><h1 id="contraste-de-calidad-de-las-evaluaciones">Contraste de calidad de las evaluaciones</h1>
+<p>Se comprobaron los nombres, identificadores, número de líneas, escala, etiquetas y presencia de nota de comandante en los 55 lotes originales. Coinciden con las 2.347 entradas y los 256 comandantes del catálogo. La comprobación de estructura detecta una línea ausente, pero no garantiza el sentido de cada frase ni detecta toda permutación. Para esto se contrastaron muestras, notas extremas, efectos equivalentes y excepciones de construcción con el texto de las cartas.</p>
+<h2 id="segunda-lectura">Segunda lectura</h2>
+<p>La muestra mezclada contenía diez cartas por plaza monocolor. Se puntuó sin consultar los lotes completos ni el mercado. Parte de las notas azules, negras y blancas era visible en el contexto heredado del trabajo, de modo que no se considera un experimento de doble ciego. El promedio de las discrepancias absolutas frente a los lotes sin corregir fue de 0,22 puntos. Solo Cephalid Illusionist alcanzó un punto de diferencia por su uso defensivo además de la automolienda.</p>
+<div aria-label="Tabla desplazable" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Plaza</th>
+<th style="text-align: right;">Auditor menos autor</th>
+<th style="text-align: right;">Diferencia absoluta media</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blanco</td>
+<td style="text-align: right;">+0,25</td>
+<td style="text-align: right;">0,25</td>
+</tr>
+<tr>
+<td>Azul</td>
+<td style="text-align: right;">+0,20</td>
+<td style="text-align: right;">0,20</td>
+</tr>
+<tr>
+<td>Negro</td>
+<td style="text-align: right;">−0,05</td>
+<td style="text-align: right;">0,15</td>
+</tr>
+<tr>
+<td>Rojo</td>
+<td style="text-align: right;">−0,10</td>
+<td style="text-align: right;">0,30</td>
+</tr>
+<tr>
+<td>Verde</td>
+<td style="text-align: right;">0,00</td>
+<td style="text-align: right;">0,20</td>
+</tr>
+</tbody>
+</table></div>
+<p>Esta muestra permite detectar discrepancias concretas. Es demasiado pequeña para calibrar cada color mediante una compensación sistemática o inferir márgenes de victoria. Las correcciones propuestas se hicieron por interacciones, equivalencias o reglas individuales.</p>
+<h2 id="ejemplos-senalados-al-coordinador">Ejemplos señalados al coordinador</h2>
+<ul>
+<li><strong>Reglas.</strong> Future-1, carta 42, Cunning Wish. Aplicar las restricciones de Commander a cartas externas y banquillo. New-1, carta 34, Ashaya's Enduring Bond. Especificar que la leyenda debe ser una criatura o un planeswalker. New-2, carta 2, Nephilim Epochal. La combinación RRWW cubre sus cuatro híbridos y cambiaformas también se aplica en biblioteca.</li>
+<li><strong>Riesgo de sesgo por color.</strong> W-3, cartas 38 y 40, Generous Gift y Ghostly Prison. Comparar con Beast Within y Propaganda bajo un mismo umbral de carta premium. U-2, carta 24, Curiosity. Comparar con Keen Sense.</li>
+<li><strong>Interacción práctica.</strong> U-2, carta 25, Curious Obsession. Puede atacar una criatura distinta del portador. B-1, carta 20, Banshee of the Dread Choir, no tiene vuelo. B-3, carta 7, Dirge of Dread, las criaturas negras o artefacto bloquean. G-4, carta 23, Hunted Wumpus, parpadearlo repite el regalo a los oponentes.</li>
+<li><strong>Etiquetas.</strong> B-2, carta 2, Bone Shredder, no devuelve cartas por sí mismo. G-8, carta 43, Young Wolf y Future-2, carta 38, Collected Company, añaden cuerpos sin crear fichas. Para contar productores no basta la etiqueta de arquetipo.</li>
+<li><strong>Cruces.</strong> Se redactaron vínculos específicos en 117 casos, incluidos los 60 nuevos comandantes. Se verificaron los nombres contra el catálogo y las identidades de los comandantes propuestos. Las asociaciones generales por arquetipo fuera de esta revisión son estimaciones, no interacciones garantizadas.</li>
+</ul>
+<p>La base de reglas consultada es la <a href="https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt">edición del 6 de noviembre de 2026</a>, especialmente 702.124, 903.5f, 903.11 y 903.13, junto con las <a href="https://magic.wizards.com/en/news/feature/mystery-booster-commander-edition-release-notes">notas de MBC</a> y las <a href="https://magic.wizards.com/en/news/feature/mystery-booster-2-release-notes">notas de los playtest de MB2</a>.</p>
+<p>Para reproducir el control con Python e ijson 3.6.0, ejecutar desde la raíz del proyecto <code>python audit/independent-combos.py</code> y luego <code>python audit/independent-check.py</code>. El primer script descarga el archivo público de Commander Spellbook si falta la caché. Los recuentos pueden cambiar con futuras actualizaciones del archivo. El segundo valida la instantánea del 13 de diciembre de 2026. Las páginas de cada variante están enlazadas en el CSV de resultados.</p>
+<div class="next"><a href="catalog.html">← Catálogo</a><a href="datos.html">Descargas →</a></div></article></main>
+<footer><span>Mystery Booster Commander Edition · 13 dic 2026</span><a href="datos.html">Datos y método</a><span>Draft Atlas is unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. © Wizards of the Coast LLC.</span></footer><script src="study.js"></script></body></html>
