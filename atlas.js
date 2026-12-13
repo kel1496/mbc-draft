@@ -11,6 +11,7 @@ const glyphs={
  cards:'M6 3h12v17H6zM5 7 1 9l4 10m14-12 4 2-4 10M12 8l2 3-2 3-2-3z',
  crown:'M4 17 2 6l6 5 4-8 4 8 6-5-2 11zM5 21h14',
  book:'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',
+ euro:'M19 6a8 8 0 1 0 0 12M3 10h13M3 14h12',
  chart:'M4 3v18h17M9 16v-6m5 6V4m5 12V8',
  out:'M8 16 21 3m-9 0h9v9m-3 3v6H3V6h6',
  flip:'M3 11a9 9 0 0 1 16-5l2 2m0-5v5h-5m5 5a9 9 0 0 1-16 5l-2-2m0 5v-5h5'
@@ -35,10 +36,12 @@ try{saved=new Set(JSON.parse(localStorage.getItem('mbc-saved')||'[]'))}catch{/* 
 let cards=[],rows=[],byId=new Map(),prices={},ratings={},filters={},active=null,mode='all',page=0,automatic=true,hasScores=false,hasPrices=false,priceDate='',timer,face=0;
 const score=c=>ratings[c.id]??{};
 const market=c=>prices[c.id]??{};
-function quote(c,foil=sort.value==='foil'){
+const moneyMode=()=>!hasScores||mode==='prices';
+function quote(c,key=sort.value){
  const p=market(c);
- if(sort.value==='low' && arguments.length===1)return {value:p.low,source:''};
- if(foil||c.finishes?.length===1&&c.finishes[0]==='foil')return {value:p.foil,source:'F'};
+ if(key==='normal')return {value:p.trend,source:''};
+ if(key==='low')return {value:p.low,source:''};
+ if(key==='foil'||c.finishes?.length===1&&c.finishes[0]==='foil')return {value:p.foil,source:'F'};
  if(p.trend!=null)return {value:p.trend,source:''};
  if(p.foil!=null)return {value:p.foil,source:'F'};
  return {value:null,source:''};
@@ -68,10 +71,10 @@ function filterSetup(){
  for(const k of ['role','archetype','grade'])form.elements[k].disabled=!hasScores;
  form.elements.min.disabled=!hasPrices;
  for(const opt of sort.options){
-   if(['price','foil','low'].includes(opt.value))opt.disabled=!hasPrices;
+   if(['price','foil','low','normal'].includes(opt.value))opt.disabled=!hasPrices;
    if(['overall','early','commander'].includes(opt.value))opt.disabled=!hasScores;
  }
- if(automatic)sort.value=hasScores?(mode==='cmd'?'commander':'overall'):hasPrices?'price':'alpha';
+ if(automatic)sort.value=!moneyMode()?(mode==='cmd'?'commander':'overall'):hasPrices?'price':'alpha';
 }
 function colorMatch(c){
  if(!selected.size)return true;
@@ -96,6 +99,7 @@ function metric(c){
  const key=sort.value;
  if(key==='alpha')return 0;
  if(key==='cmc')return -c.cmc;
+ if(key==='normal')return market(c).trend??-1;
  if(key==='low')return market(c).low??-1;
  if(key==='price'||key==='foil')return quote(c).value??-1;
  return score(c)[key]??-1;
@@ -108,6 +112,8 @@ function matches(c,term,parts){
  return parts.every(w=>c.searchAll.includes(w))?1:0;
 }
 function render(fromUser=true){
+ $('#moneyDate').hidden=!moneyMode()||!hasPrices;
+ $('#moneyDate').textContent='Cardmarket · '+priceDate+' · El mínimo puede incluir foil.';
  const term=plain(query.value),parts=term.split(/\s+/);
  $('#clear').hidden=!query.value;
  $('#savedCount').textContent=saved.size||'';
@@ -130,15 +136,15 @@ function render(fromUser=true){
  });
  rows.sort((a,b)=>b.relevance-a.relevance||b.metric-a.metric||a.searchName.localeCompare(b.searchName));
  $('#count').textContent=`${rows.length.toLocaleString('es-ES')} ${rows.length===1?'carta':'cartas'}`;
- const isCmd=mode==='cmd'||sort.value==='commander';
+ const isCmd=(mode==='cmd'&&sort.value!=='early')||sort.value==='commander';
  const heads=$$('[data-sort]');
- const specs=hasScores?[['overall','Draft'],isCmd?['commander','Mando']:['early','Pick'],sort.value==='foil'?['foil','Foil']:sort.value==='low'?['low','Mínimo']:['price','Precio']]:[['price','Trend'],['foil','Foil'],['low','Mínimo']];
+ const specs=!moneyMode()?[['overall','Draft'],isCmd?['commander','Mando']:['early','Pick'],sort.value==='foil'?['foil','Foil']:sort.value==='low'?['low','Mínimo']:sort.value==='normal'?['normal','Normal']:['price','Precio']]:[['normal','Normal'],['foil','Foil'],['low','Mínimo']];
  for(const [i,b] of heads.entries()){
    const [key,title]=specs[i];
    b.dataset.sort=key;b.textContent=title;b.setAttribute('aria-pressed',key===sort.value);
-   b.disabled=!hasPrices&&['price','foil','low'].includes(key);
+   b.disabled=!hasPrices&&['price','foil','low','normal'].includes(key);
  }
- $('#heads').classList.toggle('money',!hasScores);
+ $('#heads').classList.toggle('money',moneyMode());
  $('#zero').hidden=rows.length>0;
  $('#zero p').textContent=mode==='saved'&&!saved.size?'Marca una estrella para guardar una carta en este dispositivo.':'Ninguna carta coincide con estos filtros.';
  if(fromUser||!rows.includes(active))active=rows[0];
@@ -150,13 +156,13 @@ function saveBtn(c){
  return `<button type="button" class="icon save" data-save="${esc(c.id)}" aria-pressed="${saved.has(c.id)}" aria-label="Guardar ${esc(c.name)}">${svg('star')}</button>`;
 }
 function row(c){
- const s=score(c),p=market(c),value=mode==='cmd'||sort.value==='commander'?s.commander:s.early;
+ const s=score(c),p=market(c),value=(mode==='cmd'&&sort.value!=='early')||sort.value==='commander'?s.commander:s.early;
  const pic=c.image_uris?.art_crop||c.image_uris?.art;
- return `<div class="row${c===active?' active':''}"><button type="button" class="rowmain${hasScores?'':' money'}" data-id="${esc(c.id)}">
+ return `<div class="row${c===active?' active':''}"><button type="button" class="rowmain${moneyMode()?' money':''}" data-id="${esc(c.id)}">
  <span class="about"><span class="thumb">${pic?`<img loading="lazy" decoding="async" alt="" src="${href(pic)}">`:''}</span><span class="name"><strong>${esc(c.name)}</strong>
  <span class="sub">${ids(c)}${c.commander?svg('crown'):''}<span>${esc(s.roles?.[0]||c.type_line.split(' — ')[0].replace('Legendary ',''))}</span></span></span></span>
- ${hasScores?`<span class="mark ${rank(s.overall)}">${grade(s.overall)}</span><span class="mark ${rank(value)}">${grade(value)}</span>${priceHTML(c)}`:
- `<span class="eur">${p.trend==null&&p.foil!=null?'<small>F </small>':''}${cash(p.trend??p.foil)}</span><span class="eur">${cash(p.foil)}</span><span class="eur">${cash(p.low)}</span>`}
+ ${!moneyMode()?`<span class="mark ${rank(s.overall)}">${grade(s.overall)}</span><span class="mark ${rank(value)}">${grade(value)}</span>${priceHTML(c)}`:
+ `<span class="eur">${cash(p.trend)}</span><span class="eur">${cash(p.foil)}</span><span class="eur">${cash(p.low)}</span>`}
  </button>${saveBtn(c)}</div>`;
 }
 function more(){
@@ -187,7 +193,7 @@ function showCard(c){
  <div class="tags">${c.commander?'<span class="gold">Comandante</span>':''}${c.partner?'<span class="gold">Partner</span>':''}${(s.roles||[]).map(r=>`<span>${esc(r)}</span>`).join('')}</div>
  ${s.why?`<p class="why">${esc(s.why)}</p>`:''}
  ${s.overall!=null?`<details open><summary>Cuándo elegirla</summary>${paragraph('A favor',s.strength)}${paragraph('En contra',s.weakness)}${paragraph('Sube',s.up)}${paragraph('Baja',s.down)}<p>Tier ${esc(s.tier)} · Confianza ${esc(s.confidence)}</p></details>
- <details><summary>Sinergias y arquetipos</summary>${paragraph('Sinergias',s.synergies)}${paragraph('Comandantes',s.commanders)}${Object.entries(s.archetypes||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>pair(k,grade(v))).join('')}</details>`:''}
+ <details><summary>Sinergias y arquetipos</summary><p>Cruces por función e identidad. Revisa las condiciones antes de buscar una pareja. «+ color» requiere otro comandante o un emblema válido.</p>${paragraph('Afinidades estimadas',s.synergies)}${paragraph('Comandantes compatibles',s.commanders)}${Object.entries(s.archetypes||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>pair(k,grade(v))).join('')}</details>`:''}
  <div class="links">${external(p.url,'Cardmarket')}${external(c.scryfall_uri,'Scryfall')}</div>
  <details open><summary>Cardmarket · ${esc(priceDate||'Sin datos')}</summary>
  ${pair('Tendencia normal',cash(p.trend))}${pair('Tendencia foil',cash(p.foil))}${pair('Media 7 días',cash(p.avg7))}${pair('Media foil 7 días',cash(p.foilAvg7))}${pair('Mínimo listado',cash(p.low))}${pair('Mínimo foil',cash(p.foilLow))}
@@ -211,7 +217,8 @@ function openCard(c){
 }
 function changeMode(value){
  mode=value;
- if(hasScores&&(automatic||['commander','overall'].includes(sort.value)))sort.value=mode==='cmd'?'commander':'overall';
+ automatic=true;
+ sort.value=moneyMode()?(hasPrices?'price':'alpha'):(mode==='cmd'?'commander':'overall');
  render();
 }
 function reset(){
@@ -253,11 +260,11 @@ $('#clear').onclick=()=>{query.value='';query.focus();render()};
 $('#restart').onclick=()=>{mode='all';reset()};
 $('#reset').onclick=reset;
 $('#more').onclick=more;
-sort.onchange=()=>{automatic=false;render()};
+sort.onchange=()=>{automatic=false;if(mode==='prices'&&['overall','early','commander'].includes(sort.value))mode='all';render()};
 query.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>render(),75)};
 query.onkeydown=e=>{if(e.key==='Enter'){clearTimeout(timer);render();query.blur();openCard(rows[0]);}else if(e.key==='Escape')$('#clear').click()};
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!$('dialog[open]')&&e.target!==query){e.preventDefault();query.focus();query.select();}});
-document.addEventListener('error',e=>{if(e.target.tagName==='IMG'){e.target.hidden=true;if(e.target.closest('.cardpic')){$('.hero').hidden=true}}},true);
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG'){e.target.hidden=true;if(e.target.closest('.cardpic')){e.target.closest('.hero').hidden=true}}},true);
 async function json(url){
  const r=await fetch(url,{cache:'no-cache'});
  if(!r.ok)throw Error(r.status);
@@ -279,10 +286,11 @@ async function start(){
    hasScores=Object.keys(ratings).length>0;hasPrices=Object.keys(prices).length>0;
    filterSetup();
    const nScore=cards.filter(c=>Number.isFinite(score(c).overall)).length;
-   const nPrice=cards.filter(c=>quote(c,false).value!=null).length;
-   const nLow=cards.filter(c=>quote(c,false).value!=null||market(c).low!=null||market(c).foilLow!=null).length;
-   $('#status').textContent=[nScore<cards.length?nScore?`Notas disponibles para ${nScore} de ${cards.length} cartas.`:'Notas en preparación.':'',!hasPrices?'Precios sin cargar.':!nScore?`Cardmarket · ${priceDate}. F indica foil. El mínimo puede incluir foil.`:''].join(' ');
+   const nPrice=cards.filter(c=>quote(c,'price').value!=null).length;
+   const nLow=cards.filter(c=>quote(c,'price').value!=null||market(c).low!=null||market(c).foilLow!=null).length;
+   $('#status').textContent=[nScore<cards.length?nScore?`Notas disponibles para ${nScore} de ${cards.length} cartas.`:'Notas en preparación.':'',!hasPrices?'Precios sin cargar.':''].join(' ');
    $('#status').hidden=!$('#status').textContent.trim();
+   $('[data-mode=prices]').hidden=!hasScores||!hasPrices;
    $('#coverage').innerHTML=`<p>${cards.length} impresiones · ${new Set(cards.map(c=>c.name)).size} nombres · ${nScore} valoraciones de draft.</p><p>${nPrice} con tendencia. ${nLow} con tendencia o mínimo. Las fichas de PLST y MB2 pueden agrupar impresiones de otros productos.</p><p>${esc(priceDate)} ${external('https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_1.json','Guía de precios')} · ${external('https://scryfall.com/','Scryfall')}</p>`;
    render(!detail.open&&automatic);
  }
@@ -300,3 +308,4 @@ async function start(){
  });
 }
 start();
+

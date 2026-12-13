@@ -25,6 +25,7 @@
       <div class="modes">
         <button type="button" data-mode="all" aria-pressed="true"><i data-icon="cards"></i>Cartas</button>
         <button type="button" data-mode="cmd" aria-pressed="false"><i data-icon="crown"></i>Comandantes</button>
+        <button type="button" data-mode="prices" aria-pressed="false" hidden><i data-icon="euro"></i>Precios</button>
         <button type="button" data-mode="saved" aria-pressed="false"><i data-icon="star"></i>Guardadas<span id="savedCount"></span></button>
       </div>
       <div class="tools">
@@ -44,7 +45,8 @@
               <option value="overall">Nota de draft</option>
               <option value="early">Primer pick</option>
               <option value="commander">Como comandante</option>
-              <option value="price">Precio</option>
+              <option value="price">Precio normal o foil</option>
+              <option value="normal">Precio normal</option>
               <option value="foil">Precio foil</option>
               <option value="low">Mínimo listado</option>
               <option value="alpha">Nombre A–Z</option>
@@ -60,6 +62,7 @@
         </div>
       </div>
       <p class="notice" role="status" id="status" hidden></p>
+      <p id="moneyDate" hidden></p>
       <div id="list"></div>
       <div class="zero" id="zero" hidden><p></p><button type="button" id="restart">Ver todas las cartas</button></div>
       <div id="morebox" hidden><button type="button" id="more">Mostrar más</button></div>
@@ -110,7 +113,7 @@
       <p>Siempre puedes jugar dos colores. Si solo tienes un comandante monocolor que cubre uno, anuncia el segundo color mediante un emblema. Si no tienes ninguno monocolor de esos colores, puedes anunciar ambos y jugar sin comandante. Esto no añade un tercer color.</p>
       <p>Rulebreaker solo modifica lo indicado al construir el mazo con esa carta como comandante. Los filtros de color usan la identidad impresa en el catálogo, sin estas excepciones.</p>
       <h3>40 vidas por jugador</h3>
-      <p>Cada comandante lleva su propia cuenta de daño de combate y de lanzamientos. 21 de daño de combate de uno solo hacen perder al jugador. Lanzarlo desde la zona de mando cuesta dos manás genéricos más por cada vez anterior que lo hayas lanzado desde allí.</p>
+      <p>Empieza con 40 vidas y siete cartas. El primer mulligan es gratis. Cada comandante lleva su propia cuenta de daño de combate y de lanzamientos. 21 de daño de combate de uno solo hacen perder al jugador. Lanzarlo desde la zona de mando cuesta dos manás genéricos más por cada vez anterior que lo hayas lanzado desde allí.</p>
       <p><a href="https://magic.wizards.com/en/news/feature/mystery-booster-commander-edition-release-notes" target="_blank" rel="noopener">Notas de lanzamiento de Wizards</a> · <a href="https://magic.wizards.com/en/news/feature/whats-inside-mystery-booster-commander-edition" target="_blank" rel="noopener">Contenido del sobre</a></p>
       <h3>Cómo leer las notas</h3>
       <p>Draft estima la fuerza en la biblioteca, Pick la prioridad al principio del draft y Mando el valor en la zona de mando. Escala de 0 a 10. Un 5 es jugable, un 7 es fuerte, un 8 es prioritario y un 10 puede decidir la partida. Son juicios estratégicos independientes del precio.</p>
@@ -122,3 +125,4 @@
   </dialog>
   <noscript>Activa JavaScript para consultar las cartas.</noscript>
 </body></html>
+
